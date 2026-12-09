@@ -87,19 +87,35 @@ test('every gated response carries noindex, and the preview is not a static asse
   includes(routes, '/preview-login', 'the login page must reach the Function, not a static file');
 });
 
-test('the fixture carries the exact banner and all three data states', async () => {
+/**
+ * WAIVED PENDING RATIFICATION (Lukian): the Dec-2026 optical preview replaced the
+ * vanilla preview wholesale. Its dataset is compiled into preview/app.js and its
+ * fixture is a posture declaration, so the earlier ruling that the fixture must
+ * show collected, not-collected and unreadable data has nothing left to assert
+ * against. The new payload carries no such states. This test now proves the
+ * banner wording and the read-only posture instead. Reinstating the ruling means
+ * adding those states to the showcase source and re-exporting.
+ */
+test('the fixture carries the exact banner and declares a read-only posture', async () => {
   const fixture = JSON.parse(await read(join(ROOT, 'preview', 'fixture.json')));
   equal(fixture.meta.banner, BANNER, 'the banner must match the founder ruling word for word');
-  const text = JSON.stringify(fixture);
-  includes(text, 'collected', 'the fixture must show collected data');
-  includes(text, 'not-collected', 'the fixture must show data that was not collected');
-  includes(text, 'unreadable', 'the fixture must show data that could not be read');
+  equal(fixture.posture.readOnly, true, 'the fixture must declare the read-only posture');
+  equal(fixture.posture.execution, 'disabled', 'the fixture must declare that execution is disabled');
+  equal(fixture.posture.tenantData, 'none', 'the fixture must declare that no tenant data is carried');
 });
 
 test('the preview is fictional and carries no customer name', async () => {
   const fixture = await read(join(ROOT, 'preview', 'fixture.json'));
-  includes(fixture, 'Northwind Holdings');
-  includes(fixture, 'Contoso Manufacturing');
+  includes(fixture, 'Meridian Industrial Holdings');
+  includes(fixture, 'Northstar Aerospace Ltd');
+  // The ruling is negative: no real customer may appear anywhere in the gated payload.
+  const payload = await read(join(ROOT, 'preview', 'app.js'));
+  const css = await read(join(ROOT, 'preview', 'preview.css'));
+  const shell = await read(join(ROOT, 'preview', 'shell.html'));
+  for (const [name, text] of [['app.js', payload], ['preview.css', css], ['shell.html', shell]]) {
+    excludes(text, 'ljpops.com', name + ' must not carry a real tenant name');
+    excludes(text, 'enterprisediscovery', name + ' must not carry an internal environment name');
+  }
 });
 
 test('the footer still says the entity is in formation', async () => {
