@@ -1,0 +1,71 @@
+---
+import { TOPOLOGY_NODES } from '../data/platform';
+
+const coords: Record<string, { x: number; y: number; fill: string; short: string }> = {
+  thesis: { x: 110, y: 95, fill: '#818cf8', short: '£2.1m saving' },
+  'source-estate': { x: 110, y: 270, fill: '#38bdf8', short: '2,094 objects' },
+  identities: { x: 350, y: 210, fill: '#67e8f9', short: '486 people' },
+  'apps-licences': { x: 350, y: 315, fill: '#67e8f9', short: '52 apps · 17 vendors' },
+  'day1-gate': { x: 585, y: 150, fill: '#f59e0b', short: 'Readiness sign-off' },
+  realised: { x: 740, y: 255, fill: '#34d399', short: 'Verified run-rate' },
+};
+
+const edges = [
+  { x1: 110, y1: 95, x2: 585, y2: 150, pulse: true },
+  { x1: 110, y1: 95, x2: 350, y2: 315, pulse: false },
+  { x1: 110, y1: 270, x2: 350, y2: 210, pulse: true },
+  { x1: 110, y1: 270, x2: 350, y2: 315, pulse: true },
+  { x1: 350, y1: 210, x2: 585, y2: 150, pulse: true },
+  { x1: 350, y1: 315, x2: 585, y2: 150, pulse: false },
+  { x1: 350, y1: 315, x2: 740, y2: 255, pulse: true },
+  { x1: 585, y1: 150, x2: 740, y2: 255, pulse: true },
+];
+---
+
+<div class="topology-grid" data-topology>
+  <div class="topology-canvas">
+    <p class="micro micro--cyan mb-1">Interactive evidence map · Click any node to inspect</p>
+    <svg viewBox="0 0 850 385" role="img" aria-label="Interactive topology linking deal thesis, source estate discovery, identities, applications and licences, Day-1 readiness gate, and verified outcomes">
+      {edges.map((e) => (
+        <g>
+          <line class="topo-edge" x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />
+          {e.pulse && <line class="topo-edge topo-edge--pulse" x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />}
+        </g>
+      ))}
+
+      {TOPOLOGY_NODES.map((node, idx) => {
+        const pt = coords[node.id];
+        return (
+          <g
+            class={`topo-node ${idx === 0 ? 'is-active' : ''}`}
+            data-topo-node={node.id}
+            role="button"
+            tabindex="0"
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            aria-label={`Inspect ${node.label}: ${node.metric}`}
+          >
+            <circle class="topo-node__halo" cx={pt.x} cy={pt.y} r="22" fill={pt.fill} />
+            <circle class="topo-node__ring" cx={pt.x} cy={pt.y} r="13" />
+            <circle cx={pt.x} cy={pt.y} r="8" fill={pt.fill} />
+            <text class="topo-node__label" x={pt.x} y={pt.y - 25} text-anchor="middle">{node.label}</text>
+            <text class="topo-node__sub" x={pt.x} y={pt.y + 32} text-anchor="middle">{pt.short}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+
+  <div>
+    {TOPOLOGY_NODES.map((node, idx) => (
+      <div class="topology-detail" data-topo-detail={node.id} hidden={idx !== 0}>
+        <p class="micro micro--cyan">Evidence node · {node.group}</p>
+        <h3 class="mt-1 mb-0">{node.label}</h3>
+        <p class="topology-detail__metric">{node.metric}</p>
+        <p>{node.detail}</p>
+        <p class="small mb-0" style="color: var(--optical-text-faint);">
+          <strong style="color: var(--optical-text);">Provenance:</strong> {node.provenance}
+        </p>
+      </div>
+    ))}
+  </div>
+</div>

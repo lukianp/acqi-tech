@@ -1,64 +1,58 @@
 ---
-title: "What a target IT estate review should actually produce"
-description: "Most diligence estate reviews produce a spreadsheet. Here is the shorter list of artefacts that survive contact with the integration programme."
-updated: "2026-11-10"
+title: "What an acquired company IT estate review should actually produce"
+description: "Most diligence reviews end as a static spreadsheet. Here are the five artefacts that stay useful once integration planning begins."
+updated: "2026-12-10"
 order: 1
 topic: "Diligence"
 ---
 
-Every acquisition produces an IT estate review. Most of them produce the same thing: a large
-spreadsheet, assembled under time pressure, with columns added by whoever was awake at the time.
-It is delivered to the deal team, cited once in the integration plan, and then quietly abandoned
-because nobody can tell which rows are still true.
+Every acquisition produces an IT estate review, and most of them end the same way: a sprawling spreadsheet built
+under deadline pressure, quoted once in an Investment Committee pack, and quietly set aside after close because
+nobody can verify which rows are still accurate.
 
-The problem is not effort. It is that a spreadsheet is a snapshot without provenance, and the
-programme needs a record with provenance.
+The problem is rarely effort. It is that a spreadsheet is an unattributed snapshot, while an integration programme
+needs a living record backed by clear provenance.
 
-## The artefacts worth paying for
+## Five artefacts worth insisting on
 
-A review that will still be useful after close produces five things, in this order.
+A review that stays useful beyond signing produces five concrete deliverables:
 
-**1. A scope statement.** Which entities, which tenants, which subscriptions, which sites, which
-countries. Written before collection starts, and revised in the open when the scope changes,
-because it always changes.
+**1. A written scope statement.** Which legal entities, cloud tenants, subscriptions, offices and countries are in
+scope. Write it down before discovery starts and update it openly whenever scope shifts, because scope almost
+always shifts mid-deal.
 
-**2. A source register.** For every system touched: what was read, with which credential, at what
-time, by whom, and with what permission scope. This is the artefact that answers the security
-question in the data room, and it is the first thing missing when a review is done by hand.
+**2. A source register.** For every system read: which endpoint was queried, which read-only credential was used,
+when it ran and what permissions were granted. This single log answers the security questions that inevitably arise
+in the data room.
 
-**3. The estate record.** The consolidated entities, with each attribute traceable to the source
-that produced it. Not a merged average. A record where a disagreement between two sources is
-visible as a disagreement.
+**3. An attributed estate record.** Consolidated views of people, applications, workspaces, sites, devices and
+licences where every field traces back to the source system that produced it. Rather than flattening differences,
+disagreements stay visible.
 
-**4. A conflict register.** The rows where sources disagree, each with an owner and a decision
-state. Open conflicts are information. Silently resolved conflicts are future incidents.
+**4. An open conflict register.** Every case where two systems disagree, assigned to an owner with a clear status.
+Visible conflicts help teams plan honestly; silently averaged numbers turn into Day-1 incidents.
 
-**5. An assumptions and gaps note.** What could not be read, why, and what the programme should
-assume in the absence of a reading. A review that does not state its gaps is claiming a
-completeness it cannot have.
+**5. An assumptions and gaps note.** What could not be read during the diligence window, why it was unavailable,
+and what the programme should assume until access is granted. Any review claiming 100% visibility on day one has
+usually missed something.
 
 ## What to stop asking for
 
-Stop asking for a single "final" spreadsheet. The request guarantees a document that is wrong
-within a week and cannot be corrected without a new version.
+Avoid asking for a single "final" spreadsheet. An active business changes every day, so a static export goes out
+of date within a week and creates competing versions across advisers and internal teams.
 
-Stop asking for a completeness percentage. The number is invented at the point of presentation
-and means nothing without a denominator nobody agrees on.
+Avoid arbitrary completeness percentages without a clear denominator. Saying an inventory is "85% complete" means
+very little if the unread 15% holds the main ERP or an unowned identity forest.
 
-Stop treating the review as a diligence deliverable rather than an integration input. The same
-record should serve the diligence appendix, the wave plan and the post-close baseline. If it is
-built only for the appendix, it will be rebuilt for the plan, and the two will disagree.
+Above all, treat the estate review as the opening input to integration planning rather than a one-off diligence
+appendix. When the deal team and the IT delivery team work from the same underlying record, their numbers cannot
+drift apart.
 
-## A test for any review you receive
+## Two simple tests for any review you receive
 
-Ask one question: **show me where this number came from.**
+First, pick a headline figure and ask: **where did this number come from?** If the answer points to a source
+system, a collection timestamp and a named read-only credential, you have a baseline you can build on. If the
+answer is an email or a workshop guess, treat it as an assumption until verified.
 
-If the answer is a source system, a timestamp and a credential, the review has provenance and can
-be maintained. If the answer is a person's name, the review is testimony. Testimony is fine in a
-meeting. It is not a baseline.
-
-Ask a second question: **what could you not see?**
-
-If the answer is "nothing", the review is wrong. Every estate has a system that would not respond,
-an application with no inventory, or a site nobody could reach in the window. A review that
-reports no gaps has not looked for them.
+Second, ask: **what could you not see?** Every real company has a legacy site, a shadow SaaS subscription or an
+unresponsive appliance. A credible review lists its blind spots plainly so you can price and schedule around them.

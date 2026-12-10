@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { SITE } from '../../site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('support');
@@ -34,11 +35,11 @@ const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
     <header class="article-head">
       <div class="wrap">
         <p class="micro micro--red mb-1">
-          <a href="/support/" style="text-decoration:none">Support</a> · {entry.data.topic}
+          <a href="/support/" style="text-decoration:none">Field notes</a> · {entry.data.topic}
         </p>
         <h1>{entry.data.title}</h1>
         <p class="lede">{entry.data.description}</p>
-        <div class="article-head__meta mt-2">
+        <div class="article-head__meta">
           <span class="micro">Updated {fmt(entry.data.updated)}</span>
           <span class="micro">{minutes} min read</span>
         </div>
@@ -55,18 +56,18 @@ const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
 
         <div class="cols cols--2 mt-3">
           <div>
-            <p class="micro mb-1">Next</p>
+            <p class="micro mb-1">Continue reading</p>
             {next ? (
-              <p class="mb-0"><a href={`/support/${next.id}/`}>{next.data.title}</a></p>
+              <p class="mb-0"><a class="linkarrow" href={`/support/${next.id}/`}>{next.data.title}</a></p>
             ) : (
-              <p class="mb-0"><a href="/support/">All articles</a></p>
+              <p class="mb-0"><a class="linkarrow" href="/support/">Back to all field notes</a></p>
             )}
           </div>
           <div>
-            <p class="micro mb-1">Disagree, or want the detail</p>
+            <p class="micro mb-1">Questions or feedback</p>
             <p class="mb-0">
-              Write to <a href="mailto:hello@acqi.tech">hello@acqi.tech</a>. Corrections are
-              published with the article rather than quietly applied.
+              Want to walk through how this applies to your own estate? Email our ACQI Front Desk at
+              <a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a> and we will reply directly.
             </p>
           </div>
         </div>

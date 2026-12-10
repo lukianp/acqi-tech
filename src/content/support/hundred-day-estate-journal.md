@@ -1,63 +1,49 @@
 ---
 title: "The 100-day estate journal: what to record after close"
-description: "Integration memory fails faster than anyone expects. A short, disciplined journal is the cheapest control available."
-updated: "2026-11-10"
+description: "Programme memory fades faster than teams expect. A short, disciplined decision journal prevents deferred work from becoming permanent cost."
+updated: "2026-12-10"
 order: 10
 topic: "Operations"
 ---
 
-Six months after close, nobody remembers why the finance file share was left in the source tenant.
-The person who made the decision has left the programme, the ticket has been closed, and the
-remaining cost is a monthly line item that everyone assumes someone else is handling.
+Six months after completion, few people remember why a legacy finance file server was left running in the source
+estate. The adviser who proposed the workaround has moved on, the launch tracker is archived, and the monthly
+hosting bill quietly becomes a permanent line item that nobody feels safe cancelling.
 
-A journal prevents this. Not a status report, not a steering deck. A dated record of decisions
-about the estate, with an owner and a revisit date.
+A lightweight estate journal prevents that drift. Unlike a weekly steering deck, it is a concise, dated ledger of
+decisions attached directly to the systems they affect, complete with an owner and a clear revisit trigger.
 
-## What goes in
+## What belongs in the journal
 
-Only entries that would be expensive to reconstruct:
+Record only the decisions that would be expensive or risky to reconstruct later:
 
-- **Decisions.** A workload kept in the source tenant, a tool retained, a contract extended, a
-  decommission deferred. With the reason, the decider and the condition that would reverse it.
-- **Deferrals.** Anything postponed, with the trigger that brings it back. "After the ERP
-  migration" is a trigger. "Next quarter" is not.
-- **Exceptions.** Systems that could not be migrated, identities that could not be resolved,
-  integrations that were rebuilt by hand. With the workaround and who owns it.
-- **Cost changes.** A licence retained, a duplicate cancelled, a new tool bought to bridge a gap.
-  With the annualised number.
-- **Risks accepted.** What was knowingly left in place, by whom, on what basis.
+- **Retained or deferred systems:** Any workload left in the source estate, contract extended or retirement
+  postponed, stating why, who decided and what condition lets it close.
+- **Concrete revisit triggers:** Tie deferrals to real events ("after ERP cut-over completes" or "60 days before
+  TSA expiry") rather than vague quarters.
+- **Known exceptions:** Legacy applications that could not move, residual service accounts or manual bridges,
+  together with who supports them today.
+- **Commercial changes:** Duplicate licences retired, bridging tools added or supplier contracts amended, with the
+  annualised financial impact noted clearly.
+- **Accepted risks:** Security or operational trade-offs knowingly accepted for Day 1, naming who approved them and
+  when remediation is scheduled.
 
-## What stays out
+## What to leave out
 
-Status updates, meeting notes, RAG ratings and headcount. Those belong in the programme's own
-reporting, which will be retired. The journal outlives the programme.
+Keep weekly status narratives, meeting minutes and RAG colour codes in your programme tracker. The estate journal
+is meant to stay short, readable and useful long after the integration office wraps up.
 
-## The discipline
+## Keep the habit simple
 
-One page per entry. Four fields: date, decision, reason, revisit.
+One short entry per decision with four clear fields: **date, decision, rationale and revisit trigger**. Store each
+entry inside your estate workspace alongside the workload it describes, not buried in an unindexed folder, so the
+next engineer touching that system sees the full story immediately.
 
-Keep it in the estate record, not in a document store. An entry that lives in a wiki nobody reads
-is not a control. An entry attached to the workload it concerns is found by the next person who
-touches that workload, which is the only moment it matters.
+Review open entries at Day 30, Day 60 and Day 100 while the programme still has executive focus, then fold reviews
+into quarterly IT governance.
 
-Review it at day 30, day 60 and day 100. At each review, close entries whose revisit date has
-arrived and reopen anything whose condition has changed. Then keep reviewing monthly for the first
-year, and quarterly after that.
+## A quick test of whether it works
 
-## Why day 100
-
-The first hundred days are when the programme still has authority, budget and attention. Decisions
-taken in that window set the estate's shape for years, and they are taken quickly, under pressure,
-by people who will not be there later.
-
-The journal's job is to make those decisions legible to the people who inherit them. It is not
-documentation for its own sake. It is the difference between a deferred decommission and a
-forgotten one.
-
-## A test for whether it is working
-
-Pick a workload that was deferred in the first month. Ask three people, six months later, why.
-
-If they give the same answer and can name the trigger that would restart it, the journal is
-working. If they give three different answers, or none, the programme has already lost the
-reasoning and will pay for it twice.
+Pick a system whose retirement was deferred in month one and ask three people six months later why it is still
+running. If they all point to the same reason and know the exact trigger that retires it, your operational memory
+is intact.

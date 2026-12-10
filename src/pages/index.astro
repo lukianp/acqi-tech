@@ -1,180 +1,537 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
+import LifecycleExplorer from '../components/LifecycleExplorer.astro';
+import DealTopology from '../components/DealTopology.astro';
 import { SITE } from '../site';
+import { PROOF_METRICS } from '../data/platform';
 
-const flows = [
+const boundaryLayers = [
   {
     num: '01',
-    title: 'Discover',
-    text: 'Connectors read the target estate where it already lives: Microsoft 365, Azure, Active Directory, AWS, Google Cloud, endpoint and network inventories. Each collector writes evidence, not opinion.',
+    tag: 'Signed package',
+    title: 'Installed Windows desktop & service tier',
+    body: 'Delivered as a signed Windows package straight into your Azure subscription or on-premises data centre. Air-gapped operation is supported from day one, with updates applied only on your timetable.',
   },
   {
     num: '02',
-    title: 'Consolidate',
-    text: 'One canonical view of people, applications, workspaces, sites, licences and information systems. Conflicts between sources are held open and attributed rather than silently resolved.',
+    tag: 'Your directory',
+    title: 'Credentials never leave your boundary',
+    body: 'Authenticates against your own directory with role permissions managed by your administrators. Read-only discovery runs locally, so source tenant credentials never transit a third-party cloud.',
   },
   {
     num: '03',
-    title: 'Assess',
-    text: 'Security posture, compliance obligations, organisational shape and commercial risk, assembled from the same evidence set so that the diligence pack and the integration plan cannot disagree.',
+    tag: 'Local evidence store',
+    title: 'Zero multi-tenant uploads, ever',
+    body: 'Every inventory extract, identity graph, licence calculation and deal workstream remains in your own storage. Telemetry is disabled by default and never touches estate records.',
   },
   {
     num: '04',
-    title: 'Plan and migrate',
-    text: 'Waves, mappings, runbooks and go/no-go gates. Rehearsals run against recorded state before anything touches a production tenant.',
-  },
-  {
-    num: '05',
-    title: 'Operate and close',
-    text: 'Day-one command, hypercare queues, synergy tracking and the post-close journal. The estate stays legible after the deal team has moved on.',
+    tag: 'Open exit path',
+    title: 'Documented, exportable evidence archive',
+    body: 'Your database and evidence bundles follow an open, documented schema that your team can audit, back up and export at any point with zero vendor lock-in.',
   },
 ];
 
-const index = [
-  { href: '/platform/', label: 'The platform', meta: 'Product' },
-  { href: '/services/', label: 'Deployment and delivery services', meta: 'Services' },
-  { href: '/support/', label: 'Support and technical notes', meta: 'Support' },
-  { href: '/security/', label: 'Security and compliance posture', meta: 'Trust' },
-  { href: '/status/', label: 'Service status', meta: 'Trust' },
-  { href: '/billing/', label: 'Billing and licensing', meta: 'Commercial' },
-  { href: '/company/', label: 'The company', meta: 'Company' },
-  { href: '/contact/', label: 'Contact', meta: 'Company' },
+const siteIndex = [
+  { href: '/platform/', label: 'Platform overview & 240-module catalogue', meta: 'Product' },
+  { href: '/services/', label: 'Deployment, estate reviews & engineering support', meta: 'Services' },
+  { href: '/security/', label: 'Security architecture & data handling', meta: 'Trust' },
+  { href: '/support/', label: 'Field notes for M&A and IT integration teams', meta: 'Field notes' },
+  { href: '/billing/', label: 'Licensing & procurement guide', meta: 'Commercial' },
+  { href: '/status/', label: 'Current capability & monitoring status', meta: 'Trust' },
+  { href: '/company/', label: 'About ACQI & how we work', meta: 'Company' },
+  { href: '/contact/', label: 'Talk directly to Lukian and the team', meta: 'Contact' },
 ];
 ---
 
 <Base title={SITE.name} description={SITE.description}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="micro micro--red hero__kicker reveal">Enterprise software · Installed on your infrastructure</p>
-      <h1 class="reveal reveal-2">The target's estate, read before you sign.</h1>
-      <p class="hero__lede reveal reveal-3">
-        ACQI discovers, consolidates and plans an acquisition target's technology estate.
-        It is installed in your own environment and operated by your own team. No target
-        data is sent to us, and there is no hosted service to connect to.
-      </p>
-      <div class="hero__actions reveal reveal-4">
-        <a class="btn btn--solid" href="/platform/">See the platform</a>
-        <a class="linkarrow" href="/preview/">Open the app preview</a>
+  <!-- =======================================================================
+       CHAPTER 00 / HERO: 6-Layer Nano Banana + sharp 60fps GSAP Parallax Stage
+       ======================================================================= -->
+  <section class="hero-cinema" data-hero-stage>
+    <div class="hero-cinema__layers" aria-hidden="true">
+      <img
+        class="hero-layer hero-layer--base"
+        src="/images/layers/hero-master.webp"
+        alt=""
+        width="1600"
+        height="900"
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+      />
+      <img
+        class="hero-layer hero-layer--l1"
+        src="/images/layers/hero-l1-atmosphere.webp"
+        alt=""
+        width="1400"
+        height="788"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        data-parallax="1"
+      />
+      <img
+        class="hero-layer hero-layer--l2"
+        src="/images/layers/hero-l2-grid.webp"
+        alt=""
+        width="1600"
+        height="900"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        data-parallax="2"
+      />
+      <img
+        class="hero-layer hero-layer--l3"
+        src="/images/layers/hero-l3-left-monolith.webp"
+        alt=""
+        width="1600"
+        height="900"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        data-parallax="3"
+      />
+      <img
+        class="hero-layer hero-layer--l4"
+        src="/images/layers/hero-l4-optical-bridge.webp"
+        alt=""
+        width="1600"
+        height="900"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        data-parallax="4"
+      />
+      <img
+        class="hero-layer hero-layer--l5"
+        src="/images/layers/hero-l5-right-monolith.webp"
+        alt=""
+        width="1600"
+        height="900"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        data-parallax="5"
+      />
+      <img
+        class="hero-layer hero-layer--l6"
+        src="/images/layers/hero-l6-specular.webp"
+        alt=""
+        width="1600"
+        height="900"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        data-parallax="6"
+      />
+      <div class="hero-cinema__scrim"></div>
+    </div>
+
+    <div class="wrap hero-cinema__inner">
+      <div class="hero-cinema__copy">
+        <p class="hero-optical__kicker" data-hero-stagger>
+          <span class="kicker-pulse" aria-hidden="true"></span>
+          Installed software · On your infrastructure
+        </p>
+        <h1 class="hero-cinema__title">
+          Understand the business you are acquiring.
+        </h1>
+        <p class="hero-optical__lede" data-hero-stagger>
+          ACQI discovers, consolidates and analyses an acquired company's technology estate inside your own
+          infrastructure. Installed on hardware you control, operated by your own team, and never run as a
+          hosted multi-tenant service.
+        </p>
+
+        <div class="hero-optical__actions" data-hero-stagger>
+          <a class="btn btn--optical-primary" href="/preview/">Open product preview</a>
+          <a class="btn btn--optical-ghost" href="/platform/">Explore the platform</a>
+          <a class="linkarrow linkarrow--hero" href="/contact/">Book a scoping call</a>
+        </div>
+
+        <dl class="hero-optical__trust" data-hero-stagger>
+          <div>
+            <dt>Installed locally</dt>
+            <dd>Credentials and estate records remain inside your own boundary.</dd>
+          </div>
+          <div>
+            <dt>Read-only discovery</dt>
+            <dd>Scans read approved systems without writing changes to the source estate.</dd>
+          </div>
+          <div>
+            <dt>Full provenance</dt>
+            <dd>Every count traces back to a source system, credential and timestamp.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-cinema__stage-card" data-hero-frame>
+        <div class="hero-frame hero-frame--elevated">
+          <div class="hero-frame__bar">
+            <div class="hero-frame__dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="hero-frame__caption">
+              <img
+                class="hero-frame__mini-bird"
+                src="/images/brand/acqi-bird-mark-dark.webp"
+                alt=""
+                width="18"
+                height="16"
+                aria-hidden="true"
+              />
+              ACQI Desktop · Project Halcyon
+            </span>
+            <span class="zoom-hint">Click to expand</span>
+          </div>
+          <button
+            type="button"
+            class="hero-frame__img-btn"
+            data-lightbox-src="/images/products/workspace-overview.webp"
+            data-lightbox-alt="ACQI executive workspace showing Northstar Aerospace Ltd as the source estate and Meridian Industrial Holdings as the destination estate."
+            data-lightbox-cap="Sample deal workspace (Project Halcyon): Northstar Aerospace Ltd into Meridian Industrial Holdings."
+            aria-label="Expand workspace screenshot"
+          >
+            <img
+              src="/images/products/workspace-overview.webp"
+              alt="ACQI desktop workspace showing Project Halcyon with 2,094 consolidated objects across people, computers, mailboxes, SharePoint sites and enterprise applications."
+              width="1440"
+              height="900"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </button>
+          <div class="hero-frame__foot">
+            <span>Sample deal: Northstar Aerospace Ltd</span>
+            <span>2,094 consolidated objects · Read-only</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-cinema__bottom-bar">
+      <div class="wrap hero-cinema__bottom-inner">
+        <span class="scroll-cue" aria-hidden="true">
+          <span class="scroll-cue__line"></span>
+          Scroll the 5-chapter architecture story
+        </span>
+        <button type="button" class="video-control video-control--inline" data-motion-toggle aria-pressed="false">
+          Pause motion
+        </button>
       </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="calligram reveal reveal-4" aria-hidden="true">
-      <span class="calligram__thread" style="top: 34%"></span>
-      <span class="calligram__line">Discovery.</span>
-      <span class="calligram__line calligram__line--ghost">Consolidation.</span>
-      <span class="calligram__line calligram__line--red">A decision you can defend.</span>
-    </div>
-  </div>
-
-  <section class="section">
+  <!-- =======================================================================
+       PROOF METRICS RIBBON (GSAP ScrollTrigger Counters)
+       ======================================================================= -->
+  <section class="metric-band" aria-label="Platform scope at a glance">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">I</span>
-        <h2 class="section__title">How it is delivered</h2>
-        <p class="micro section__note">A plain statement of the model</p>
-      </div>
-
-      <div class="cols cols--sidebar">
-        <div>
-          <p class="lede mb-0">
-            ACQI is enterprise software you install. It runs on hardware you control, inside
-            an Azure subscription or data centre you already own.
-          </p>
-        </div>
-        <div>
-          <p>
-            This matters at the point of diligence. A target's asset inventory, identity
-            topology, licence position and security findings are among the most sensitive
-            documents in a transaction. Routing them through a vendor's multi-tenant platform
-            creates a disclosure question that has to be answered in the data room, in the
-            security questionnaire and often in the sale and purchase agreement.
-          </p>
-          <p class="mb-0">
-            With ACQI that question does not arise. The application, its database, its
-            evidence store and its logs all sit inside your boundary. We supply the installer,
-            the licence and the engineering support. You supply the environment and the
-            operators.
-          </p>
-        </div>
-      </div>
-
-      <dl class="defs mt-3">
-        <div>
-          <dt>Delivery</dt>
-          <dd>Windows desktop application plus a service tier, installed by your team from a signed package. An air-gapped installation is supported.</dd>
-        </div>
-        <div>
-          <dt>Data residency</dt>
-          <dd>Target data remains in your environment. We do not receive inventories, credentials, documents or findings.</dd>
-        </div>
-        <div>
-          <dt>Identity</dt>
-          <dd>The application authenticates against your directory. Role assignment stays with your administrators.</dd>
-        </div>
-        <div>
-          <dt>Updates</dt>
-          <dd>Versioned releases, applied on a schedule you set. No silent background upgrades.</dd>
-        </div>
-        <div>
-          <dt>Telemetry</dt>
-          <dd>Off by default. If you turn it on, it carries licence counts and error signatures, never estate content.</dd>
-        </div>
-        <div>
-          <dt>Exit</dt>
-          <dd>Your database and evidence store are documented and exportable. There is no lock-in mechanism in the product.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">II</span>
-        <h2 class="section__title">The work it covers</h2>
-        <p class="micro section__note">Five stages, one evidence set</p>
-      </div>
-
-      <div class="cols cols--3">
-        {flows.map((flow) => (
-          <article class="card">
-            <p class="micro micro--red mb-1">{flow.num}</p>
-            <h3>{flow.title}</h3>
-            <p>{flow.text}</p>
-          </article>
+      <div class="metric-grid" data-gsap-stagger>
+        {PROOF_METRICS.map((item) => (
+          <div class="metric-item" data-gsap-item>
+            <div
+              class="metric-item__val"
+              data-count={item.count !== undefined ? String(item.count) : undefined}
+              data-suffix={item.suffix}
+            >
+              {item.value}
+            </div>
+            <div class="metric-item__label">{item.label}</div>
+            <p class="metric-item__detail">{item.detail}</p>
+          </div>
         ))}
       </div>
-
-      <p class="mt-3 mb-0">
-        <a class="linkarrow" href="/platform/">Read the platform detail</a>
-      </p>
     </div>
   </section>
 
-  <section class="section">
+  <!-- =======================================================================
+       CHAPTER 01: SOVEREIGN BOUNDARY - 4-Plate Titanium-Glass Scroll Assembly
+       ======================================================================= -->
+  <section class="section section--boundary" data-boundary-section>
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">III</span>
-        <h2 class="section__title">What we do not claim</h2>
-        <p class="micro section__note">Stated once, kept current</p>
+      <div class="section__head" data-gsap-reveal>
+        <span class="section__num">01</span>
+        <h2 class="section__title">Why teams install ACQI inside their own boundary</h2>
+        <p class="micro section__note">Installed software, not a hosted SaaS platform</p>
       </div>
 
-      <div class="cols cols--sidebar">
-        <p class="lede mb-0">A short list, because the rest of the market does not keep one.</p>
+      <div class="boundary-story">
+        <div class="boundary-story__copy">
+          <p class="lede mb-2" data-gsap-reveal>
+            An acquisition brings together people, identities, cloud accounts, licences and contracts that have
+            grown apart for years. Seeing that picture clearly should never mean uploading it to a vendor's cloud.
+          </p>
+          <p class="mb-2" data-gsap-reveal>
+            An acquired company's directory, security gaps and licence position are among the most sensitive
+            records in any transaction. Routing them through a multi-tenant service creates immediate disclosure
+            hurdles for the data room, security review and legal counsel.
+          </p>
+
+          <ol class="boundary-steps" data-boundary-steps>
+            {boundaryLayers.map((layer, idx) => (
+              <li class={`boundary-step ${idx === 0 ? 'is-active' : ''}`} data-boundary-step={String(idx)}>
+                <div class="boundary-step__meta">
+                  <span class="boundary-step__num">{layer.num}</span>
+                  <span class="boundary-step__tag">{layer.tag}</span>
+                </div>
+                <h3>{layer.title}</h3>
+                <p>{layer.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="boundary-stage-wrap">
+          <div class="boundary-stage" data-boundary-stage>
+            <div class="boundary-stage__head">
+              <span class="micro micro--cyan">Sovereign deployment stack</span>
+              <span class="boundary-stage__status" data-boundary-readout>01 / 04 · Signed package</span>
+            </div>
+
+            <div class="boundary-plates" aria-label="Four layered deployment rings assembling into a customer-owned boundary">
+              <img
+                class="boundary-plate boundary-plate--master"
+                src="/images/layers/boundary-master.webp"
+                alt="Four precision titanium and bevelled optical glass architectural layers representing customer-controlled deployment."
+                width="1400"
+                height="788"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="boundary-plate boundary-plate--p4"
+                src="/images/layers/boundary-plate-4.webp"
+                alt=""
+                aria-hidden="true"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                data-plate="3"
+              />
+              <img
+                class="boundary-plate boundary-plate--p3"
+                src="/images/layers/boundary-plate-3.webp"
+                alt=""
+                aria-hidden="true"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                data-plate="2"
+              />
+              <img
+                class="boundary-plate boundary-plate--p2"
+                src="/images/layers/boundary-plate-2.webp"
+                alt=""
+                aria-hidden="true"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                data-plate="1"
+              />
+              <img
+                class="boundary-plate boundary-plate--p1"
+                src="/images/layers/boundary-plate-1.webp"
+                alt=""
+                aria-hidden="true"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                data-plate="0"
+              />
+            </div>
+
+            <div class="boundary-stage__legend">
+              <span><strong>Air-gapped ready</strong> · Zero outbound telemetry by default</span>
+              <a class="linkarrow" href="/security/">Read security model</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 02: INSIDE THE WORKSPACE (Optical 4-Screen Interactive Showcase)
+       ======================================================================= -->
+  <section class="section optical">
+    <div class="wrap">
+      <div class="section__head" data-gsap-reveal>
+        <span class="section__num">02</span>
+        <h2 class="section__title">Inside the workspace</h2>
+        <p class="micro section__note">Real product screens · Click any view to zoom</p>
+      </div>
+
+      <div data-gsap-reveal>
+        <ProductShowcase idPrefix="home-showcase" />
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 03: FIVE STAGES, ONE PROVENANCE CHAIN (Editorial Prism + Motion)
+       ======================================================================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-gsap-reveal>
+        <span class="section__num">03</span>
+        <h2 class="section__title">From first discovery to post-close handover</h2>
+        <p class="micro section__note">Five stages sharing one evidence record</p>
+      </div>
+
+      <div class="editorial-feature" data-gsap-reveal>
+        <div class="editorial-feature__media" data-parallax-media>
+          <img
+            src="/images/editorial/provenance-lens.webp"
+            alt="Optical glass prism and precision steel caliper on architectural grid paper splitting light into clean parallel lines."
+            width="1440"
+            height="810"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="editorial-feature__body">
+          <p class="micro micro--red mb-1">Zero rebuild at handover</p>
+          <h3>One attributed record from diligence pack to Day-1 delivery.</h3>
+          <p>
+            Most integration friction starts at the handover between the due diligence pack and the engineering
+            team that inherits the estate. Keeping one source-linked record across all five stages stops your team
+            from rebuilding the same inventory twice.
+          </p>
+          <p class="mb-0 small">
+            Every figure carries the module, credential scope and run timestamp that produced it, and distinguishes
+            a verified zero from a system that was never read.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-3" data-gsap-reveal>
+        <LifecycleExplorer idPrefix="home-lifecycle" />
+      </div>
+
+      <div class="evidence-video mt-3" data-gsap-reveal>
+        <video
+          id="evidence-trace-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Animation showing how a deal assumption moves through discovery, bound estate evidence, actioned plans and verified outcomes."
+          data-pausable
+        >
+          <source src="/videos/evidence-trace.mp4" type="video/mp4" />
+        </video>
+        <div class="evidence-video__foot">
+          <p class="small mb-0" style="color: var(--ink-soft);">
+            <strong>One provenance chain:</strong> commercial assumptions are linked directly to discovered records, Day-1 readiness gates and verified post-close outcomes.
+          </p>
+          <a class="linkarrow" href="/platform/">Inspect the full platform</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 04: COMMERCIAL CASE TIED TO TECHNICAL REALITY (Interactive SVG)
+       ======================================================================= -->
+  <section class="section optical">
+    <div class="wrap">
+      <div class="section__head" data-gsap-reveal>
+        <span class="section__num">04</span>
+        <h2 class="section__title">Keep the commercial case tied to technical reality</h2>
+        <p class="micro section__note">Click any node to trace evidence</p>
+      </div>
+
+      <p class="lede mb-2" style="color: var(--optical-text-soft);" data-gsap-reveal>
+        A planned licence saving or operating-model change only holds up if the underlying identities, contracts and
+        application dependencies agree. Inspect how ACQI links deal assumptions directly to discovered estate records.
+      </p>
+
+      <div data-gsap-reveal>
+        <DealTopology />
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CHAPTER 05: STRAIGHT ANSWERS + LONDON DAWN CLOSING CTA
+       ======================================================================= -->
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section__head" data-gsap-reveal>
+        <span class="section__num">05</span>
+        <h2 class="section__title">Straight answers on where ACQI stands today</h2>
+        <p class="micro section__note">Founder-led · In active beta</p>
+      </div>
+
+      <div class="cols cols--sidebar" data-gsap-reveal>
+        <div>
+          <p class="lede mb-1">
+            We would rather give you an accurate picture on day one than let a surprise appear mid-transaction.
+          </p>
+          <p class="small mb-0">
+            See <a href="/security/">Security</a> and <a href="/status/">Current status</a> for our full capability and compliance breakdown.
+          </p>
+        </div>
         <div>
           <ul class="stack-list">
-            <li>No customer names, logos or quoted customer praise on this site. Design partners are covered by confidentiality, and we will not spend their trust on a logo strip.</li>
-            <li>No usage statistics. We have not published adoption numbers because a number without a method behind it is decoration.</li>
-            <li>No certification claimed as held. ISO 27001 and SOC 2 are planned, not achieved, and every page that touches the subject says so.</li>
-            <li>No hosted service. Nothing about the product is delivered as multi-tenant SaaS.</li>
-            <li>No autonomous changes to a production tenant. Migration actions are proposed, reviewed and executed by your operators.</li>
+            <li><strong>Confidential design partners:</strong> We work directly with early customers under NDA and do not publish customer logos or invented usage figures.</li>
+            <li><strong>Compliance roadmap in progress:</strong> ISO 27001, SOC 2 Type II and Cyber Essentials are planned after incorporation, not currently held.</li>
+            <li><strong>Installed software only:</strong> ACQI is not delivered as a multi-tenant hosted service; your estate data stays on your own infrastructure.</li>
+            <li><strong>Planning and readiness, not automated cut-over:</strong> ACQI builds the evidence, dependency map and Day-1 plan alongside your engineers and specialist migration tools. Automated migration execution is currently on hold.</li>
+            <li><strong>Direct human contact:</strong> Every enquiry goes straight to our ACQI Front Desk and Lukian, with no automated sales sequences or phone menus.</li>
           </ul>
-          <p class="small mb-0">
-            Where a claim depends on a future event, the page says which event and who owns it.
-            See <a href="/security/">Security</a> for the current position.
-          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-horizon" data-cta-horizon>
+    <div class="cta-horizon__media" aria-hidden="true">
+      <img
+        src="/images/editorial/london-dawn-cta.webp"
+        alt=""
+        width="1600"
+        height="900"
+        loading="lazy"
+        decoding="async"
+        data-parallax-media
+      />
+      <div class="cta-horizon__scrim"></div>
+    </div>
+
+    <div class="wrap cta-horizon__inner">
+      <div class="cta-horizon__card" data-gsap-reveal>
+        <div class="cta-horizon__crest">
+          <img
+            src="/images/brand/acqi-logo-full-dark.webp"
+            alt="ACQI Technologies"
+            width="136"
+            height="108"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class="micro micro--cyan mb-1">Start a conversation</p>
+        <h2 class="mb-1">Bring us a deal you are looking at.</h2>
+        <p class="cta-horizon__copy">
+          A short scoping conversation is the quickest way to see whether ACQI fits your estate, your
+          diligence timetable and your security requirements. Talk directly to Lukian and the engineering team
+          through the ACQI Front Desk at
+          <a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a>, or open the interactive sample deal
+          if you have been sent an invitation password.
+        </p>
+        <div class="hero-optical__actions">
+          <a class="btn btn--optical-primary" href="/contact/">Arrange a scoping call</a>
+          <a class="btn btn--optical-ghost" href="/preview/">Open product preview</a>
         </div>
       </div>
     </div>
@@ -182,12 +539,12 @@ const index = [
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">IV</span>
-        <h2 class="section__title">In this site</h2>
+      <div class="section__head" data-gsap-reveal>
+        <span class="section__num">Index</span>
+        <h2 class="section__title">Around this site</h2>
       </div>
-      <ul class="toc">
-        {index.map((item) => (
+      <ul class="toc" data-gsap-reveal>
+        {siteIndex.map((item) => (
           <li>
             <a href={item.href}>
               <span class="toc__label">{item.label}</span>
@@ -197,33 +554,6 @@ const index = [
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="panel">
-        <div class="cols cols--2">
-          <div>
-            <p class="micro micro--red mb-1">Next step</p>
-            <h2 class="mb-1">Bring us a live deal and a date.</h2>
-            <p class="mb-0">
-              The useful first conversation is not a demo. It is a scoping call about the target
-              estate, the diligence timetable and where the evidence has to land.
-            </p>
-          </div>
-          <div>
-            <p>
-              We will tell you plainly whether the product fits, and what a deployment would
-              take in your environment. If it does not fit, we will say so and point you at
-              what does.
-            </p>
-            <p class="mb-0">
-              <a class="btn btn--solid" href="/contact/">Start a scoping conversation</a>
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 </Base>

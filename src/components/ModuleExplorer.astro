@@ -1,0 +1,67 @@
+---
+import { MODULE_FAMILIES } from '../data/platform';
+
+const categories = [
+  { id: 'all', label: 'All families (240)' },
+  { id: 'cloud', label: 'Cloud & Core' },
+  { id: 'identity', label: 'Identity & Security' },
+  { id: 'apps', label: 'SaaS, Data & AI' },
+  { id: 'infrastructure', label: 'Infrastructure' },
+] as const;
+---
+
+<div data-filter-root>
+  <div class="filter-bar">
+    <div class="filter-chips" role="group" aria-label="Filter discovery module families">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          class={`tab-pill tab-pill--light ${idx === 0 ? 'is-active' : ''}`}
+          data-filter-btn={cat.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+    <label class="visually-hidden" for="module-search">Search discovery coverage</label>
+    <input
+      id="module-search"
+      type="search"
+      class="filter-search"
+      placeholder="Filter by platform (e.g. Entra, VMware, SQL)..."
+      data-filter-search
+    />
+  </div>
+
+  <p class="micro mb-2" data-filter-count data-count-mode="modules">
+    12 grouped families · 240 modules shown
+  </p>
+
+  <div class="module-grid">
+    {MODULE_FAMILIES.map((fam) => (
+      <article
+        class="module-card"
+        data-filter-item
+        data-filter-cat={fam.category}
+        data-module-count={fam.count}
+        data-filter-text={`${fam.name} ${fam.summary} ${fam.examples.join(' ')}`}
+      >
+        <div class="module-card__head">
+          <h3 class="mb-0">{fam.name}</h3>
+          <span class="module-card__count">{fam.count} modules</span>
+        </div>
+        <p class="small mb-0" style="color: var(--ink-soft);">{fam.summary}</p>
+        <div class="module-card__tags" aria-label={`Example modules in ${fam.name}`}>
+          {fam.examples.map((ex) => (
+            <span class="module-tag">{ex}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="note mt-2" data-filter-empty hidden>
+    No module family matched that search. Try searching for Azure, Microsoft 365, Active Directory, VMware, SQL or SaaS, or <a href="/contact/">ask our engineering team</a> about a custom connector.
+  </p>
+</div>

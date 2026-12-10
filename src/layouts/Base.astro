@@ -15,7 +15,8 @@ const { title, description = SITE.description, noindex = false, canonical } = As
 const path = canonical ?? Astro.url.pathname;
 const canonicalUrl = new URL(path, SITE.origin).href;
 const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${title} · ${SITE.name}`;
-const isCurrent = (href: string) => path === href || path === href.replace(/\/$/, '');
+const isCurrent = (href: string) =>
+  path === href || path === href.replace(/\/$/, '') || (href !== '/' && path.startsWith(href));
 ---
 
 <!doctype html>
@@ -27,7 +28,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#fbfaf5" />
+    <meta name="theme-color" content="#071019" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
@@ -36,32 +37,79 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     <meta property="og:image" content={`${SITE.origin}/og-image.png`} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'ACQI Technologies',
-      url: SITE.origin,
-      description: SITE.description,
-      email: SITE.generalEmail,
-      securityContact: { '@type': 'ContactPoint', email: SITE.securityEmail, contactType: 'security' },
-    })} />
+    {path === '/' && (
+      <>
+        <link rel="preload" as="image" href="/images/layers/hero-master.webp" type="image/webp" fetchpriority="high" />
+        <link rel="preload" as="image" href="/images/products/workspace-overview.webp" type="image/webp" fetchpriority="high" />
+      </>
+    )}
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'ACQI Technologies',
+        url: SITE.origin,
+        logo: `${SITE.origin}/images/brand/acqi-logo-full-dark.png`,
+        description: SITE.description,
+        email: SITE.operationsEmail,
+        securityContact: { '@type': 'ContactPoint', email: SITE.securityEmail, contactType: 'security' },
+      })}
+    />
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      (window as unknown as Record<string, unknown>).gsap = gsap;
+      (window as unknown as Record<string, unknown>).ScrollTrigger = ScrollTrigger;
+      window.dispatchEvent(new Event('acqi:gsap-ready'));
+    </script>
+    <script src="/scripts/site-motion.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" data-scroll-progress></div>
+    </div>
 
-    <header class="masthead">
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="masthead masthead--optical">
       <div class="wrap masthead__inner">
-        <a class="brand" href="/" aria-label="ACQI Technologies, home">
+        <a class="brand brand--optical" href="/" aria-label="ACQI Technologies home">
+          <img
+            class="brand__bird"
+            src="/images/brand/acqi-bird-mark-dark.webp"
+            alt=""
+            width="40"
+            height="36"
+            decoding="async"
+          />
           <span class="brand__mark">ACQI</span>
           <span class="brand__sub">Technologies</span>
         </a>
-        <nav class="nav" aria-label="Primary">
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+
+        <nav class="nav" id="primary-nav" aria-label="Primary">
           {PRIMARY_NAV.map((item) => (
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
           ))}
-          <a class="nav__gate" href="/preview/">App preview</a>
+          <a class="nav__gate" href="/preview/">
+            <span class="nav__dot" aria-hidden="true"></span>
+            Product preview
+          </a>
         </nav>
       </div>
     </header>
@@ -70,17 +118,45 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
       <slot />
     </main>
 
+    <div
+      id="acqi-lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expanded product screenshot"
+      hidden
+    >
+      <div class="lightbox__inner">
+        <div class="lightbox__bar">
+          <span data-lightbox-caption></span>
+          <button type="button" class="lightbox__close" data-lightbox-close>Close (Esc)</button>
+        </div>
+        <div class="lightbox__body">
+          <img src="" alt="" data-lightbox-img />
+        </div>
+      </div>
+    </div>
+
     <footer class="footer">
       <div class="wrap">
         <div class="footer__top">
           <div class="footer__col">
-            <a class="brand" href="/" aria-label="ACQI Technologies, home">
+            <a class="brand brand--footer" href="/" aria-label="ACQI Technologies home">
+              <img
+                class="brand__bird brand__bird--footer"
+                src="/images/brand/acqi-bird-mark-light.webp"
+                alt=""
+                width="36"
+                height="32"
+                loading="lazy"
+                decoding="async"
+              />
               <span class="brand__mark">ACQI</span>
               <span class="brand__sub">Technologies</span>
             </a>
             <p class="footer__statement mt-2">
-              Enterprise software for acquisition integration. Installed on the customer's own
-              infrastructure, operated by the customer, supported by us.
+              Installed acquisition intelligence software for due diligence, estate consolidation and Day-1 planning.
+              Operated on your own infrastructure, backed directly by Lukian and the ACQI engineering team.
             </p>
           </div>
           {FOOTER_COLUMNS.map((column) => (
@@ -94,8 +170,9 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
             </div>
           ))}
           <div class="footer__col">
-            <h2>Contact</h2>
+            <h2>Direct desks</h2>
             <ul>
+              <li><a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a></li>
               <li><a href={`mailto:${SITE.generalEmail}`}>{SITE.generalEmail}</a></li>
               <li><a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a></li>
               <li><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></li>

@@ -5,79 +5,100 @@ import { SITE } from '../site';
 
 <Base
   title="Security"
-  description="ACQI security posture: where data lives, how access works, what is audited, and which certifications are planned rather than held."
+  description="How ACQI handles acquisition data: local installation, OS-protected credential storage, read-only discovery, optional AI controls and an honest compliance roadmap."
 >
   <section class="article-head">
     <div class="wrap">
-      <p class="micro micro--red mb-1 reveal">Trust</p>
-      <h1 class="reveal reveal-2">Security stated as it is, including the gaps.</h1>
+      <p class="micro micro--red mb-1 reveal">Security & trust</p>
+      <h1 class="reveal reveal-2">How ACQI handles the information entrusted to it.</h1>
       <p class="lede reveal reveal-3">
-        This page describes the product as it stands today. Where something is planned, it says
-        planned. Where something is not done, it says so. A trust page that reads like a
-        brochure is worse than no trust page at all.
+        Acquisition data is sensitive, and the security team approving access deserves plain facts rather than a glossy
+        checklist. This page explains where data lives, how credentials are protected, how optional AI works and which
+        formal certifications are still planned.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">I</span>
-        <h2 class="section__title">Where the data lives</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">01</span>
+        <h2 class="section__title">Data residency & storage boundary</h2>
       </div>
-      <div class="cols cols--2">
+      <div class="cols cols--2" data-reveal>
         <div class="prose">
           <p>
-            The product is installed inside the customer's environment. Estate data,
-            credentials, evidence files and logs stay there. We do not operate a multi-tenant
-            service, we do not receive a copy of your record, and there is no support tunnel into
-            your installation that bypasses your access controls.
+            ACQI is installed inside your own environment. Discovery output, consolidated estate records, logs and
+            programme files stay in customer-controlled storage. We do not run a multi-tenant service, we do not hold a
+            copy of your estate database, and we have no standing vendor tunnel into your network.
           </p>
           <p>
-            The only outbound traffic the product initiates by default is the licence check. It
-            carries a licence identifier and a version string. If you enable the optional error
-            telemetry, it carries error signatures and counts, never entity names, file contents
-            or credentials. Both can be disabled, and the licence check can be satisfied offline
-            for air-gapped installations.
+            Credentials use the operating system's protected-storage facilities on supported paths so they do not need
+            to be uploaded to ACQI. Because the application runs on your endpoint or server, standard host hardening,
+            access controls, backup encryption and export retention remain an important part of your security review.
           </p>
           <p class="mb-0">
-            This marketing website is a separate system. It is a static site hosted on Azure
-            Static Web Apps. It sets no analytics cookies and loads no third-party scripts. See
-            the <a href="/legal/privacy/">privacy notice</a> for what the contact form collects.
+            This public website (acqi.tech) is completely separate from the installed software. It is a static site
+            hosted on Microsoft Azure Static Web Apps, sets no analytics or advertising cookies, and loads zero
+            third-party tracking scripts.
           </p>
         </div>
         <div class="panel">
-          <p class="micro mb-2">In the product</p>
+          <p class="micro micro--red mb-2">Product security controls</p>
           <dl class="defs" style="border-top:0">
-            <div><dt>At rest</dt><dd>Database and evidence store encrypted with keys you hold.</dd></div>
-            <div><dt>In transit</dt><dd>TLS 1.2 or later to every collector endpoint.</dd></div>
-            <div><dt>Credentials</dt><dd>Held in your secret store, brokered per run, never written to logs.</dd></div>
-            <div><dt>Audit</dt><dd>Every run, approval and export attributable to a named user.</dd></div>
-            <div><dt>Export</dt><dd>Documented schema, no proprietary format lock.</dd></div>
+            <div><dt>Data location</dt><dd>Held strictly inside customer-controlled infrastructure and storage.</dd></div>
+            <div><dt>In transit</dt><dd>TLS 1.2 or later to every authorised source API endpoint.</dd></div>
+            <div><dt>Credentials</dt><dd>Protected locally through OS credential storage, scoped per run and excluded from logs.</dd></div>
+            <div><dt>Auditability</dt><dd>Every collection run, approval gate and data export is logged with user and timestamp.</dd></div>
+            <div><dt>Data exit</dt><dd>Open, documented database and CSV/JSON export formats with zero proprietary lock-in.</dd></div>
           </dl>
         </div>
       </div>
+
+      <figure class="studio-plate mt-3" data-reveal>
+        <img
+          src="/images/layers/boundary-master.webp"
+          alt="Four floating brushed titanium and bevelled optical glass boundary rings illustrating customer-controlled deployment."
+          width="1400"
+          height="788"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="studio-plate__caption">
+          <span>Customer-controlled security perimeter</span>
+          <span>Signed install · OS credential vault · Air-gapped ready</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">II</span>
-        <h2 class="section__title">Access and permissions</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">02</span>
+        <h2 class="section__title">Access, permissions & optional AI</h2>
       </div>
-      <div class="cols cols--3">
+      <div class="cols cols--3" data-reveal>
         <div class="card">
-          <h3>Read-only by default</h3>
-          <p>Discovery credentials are scoped read-only. A discovery-only run will refuse a credential that carries write scope to a covered workload.</p>
+          <h3>Read-only discovery by default</h3>
+          <p>
+            Discovery runs use the read-only accounts and app registrations approved for your scope. Permissions vary by
+            source platform and are reviewed openly with your security team before the first scan runs.
+          </p>
         </div>
         <div class="card">
           <h3>No standing vendor access</h3>
-          <p>We hold no persistent access to a customer installation. Support access is granted by you, time-boxed, and revoked by you.</p>
+          <p>
+            ACQI holds zero persistent access to any customer installation. When engineering help is needed, access is
+            time-boxed, brokered through your own privileged-access tools and revoked at handover.
+          </p>
         </div>
         <div class="card">
-          <h3>Least privilege inside the app</h3>
-          <p>Roles separate discovery operators, reviewers and administrators. A reviewer can see a record without being able to re-run the collector that produced it.</p>
+          <h3>Clear choice for ARIA AI</h3>
+          <p>
+            ARIA is completely optional. You can run inference locally on your own hardware, point it at a
+            customer-controlled Azure deployment under your own terms, or keep AI disabled altogether.
+          </p>
         </div>
       </div>
     </div>
@@ -85,92 +106,97 @@ import { SITE } from '../site';
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">III</span>
-        <h2 class="section__title">Compliance position</h2>
-        <p class="micro section__note">Checked 17 November 2026</p>
+      <div class="section__head" data-reveal>
+        <span class="section__num">03</span>
+        <h2 class="section__title">Compliance & assurance roadmap</h2>
+        <p class="micro section__note">Reviewed 10 December 2026</p>
       </div>
 
-      <table class="table">
-        <caption>Certifications and attestations</caption>
-        <thead>
-          <tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Detail</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">ISO/IEC 27001</th>
-            <td><span class="state state--planned">Planned</span></td>
-            <td>Not held. A certification body has not been engaged. The target is certification after the entity is incorporated and the information security management system has run for a full audit cycle.</td>
-          </tr>
-          <tr>
-            <th scope="row">SOC 2 Type II</th>
-            <td><span class="state state--planned">Planned</span></td>
-            <td>Not held. No observation period has started. Because the product is installed rather than hosted, the scope will cover the development and support organisation, not a service platform.</td>
-          </tr>
-          <tr>
-            <th scope="row">Cyber Essentials</th>
-            <td><span class="state state--planned">Planned</span></td>
-            <td>Not held. To be assessed after incorporation, since the scheme requires a legal entity.</td>
-          </tr>
-          <tr>
-            <th scope="row">UK GDPR / DPA 2018</th>
-            <td><span class="state">Designed for</span></td>
-            <td>The installed model means we are not a processor of target data. Where we handle contact details through this site or a support relationship, the privacy notice sets out the basis and retention.</td>
-          </tr>
-          <tr>
-            <th scope="row">Penetration test</th>
-            <td><span class="state state--none">Not yet</span></td>
-            <td>No third-party test has been completed. One is scheduled before the first paid production licence. Results will be summarised here without the detail that would help an attacker.</td>
-          </tr>
-          <tr>
-            <th scope="row">Security questionnaire</th>
-            <td><span class="state state--none">On request</span></td>
-            <td>A current written response is available under NDA. It will include the unanswered items rather than omitting them.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap" data-reveal>
+        <table class="table">
+          <caption>Current status of formal certifications and reviews</caption>
+          <thead>
+            <tr>
+              <th scope="col">Framework / review</th>
+              <th scope="col">Current status</th>
+              <th scope="col">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ISO/IEC 27001</th>
+              <td><span class="state state--planned">Planned</span></td>
+              <td>Not currently held. We plan to pursue formal certification once incorporation is complete and our ISMS has completed a full audit cycle.</td>
+            </tr>
+            <tr>
+              <th scope="row">SOC 2 Type II</th>
+              <td><span class="state state--planned">Planned</span></td>
+              <td>Not currently held. Because ACQI is installed rather than hosted, future attestation will cover our software development and support controls.</td>
+            </tr>
+            <tr>
+              <th scope="row">Cyber Essentials</th>
+              <td><span class="state state--planned">Planned</span></td>
+              <td>Not currently held. Scheduled for assessment following UK company incorporation.</td>
+            </tr>
+            <tr>
+              <th scope="row">UK GDPR &amp; DPA 2018</th>
+              <td><span class="state state--active">Aligned by design</span></td>
+              <td>Because estate data remains in your environment, ACQI does not act as a processor of source estate data. Website and support handling is set out in our <a href="/legal/privacy/">privacy notice</a>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Independent penetration test</th>
+              <td><span class="state state--planned">Scheduled</span></td>
+              <td>Planned ahead of general commercial production releases. High-level summaries will be shared with evaluating security teams under NDA.</td>
+            </tr>
+            <tr>
+              <th scope="row">Security questionnaire</th>
+              <td><span class="state state--active">Available</span></td>
+              <td>We provide a candid written security overview under NDA, including items still in progress, and walk through controls live with your security team.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <div class="note mt-3">
+      <div class="note mt-3" data-reveal>
         <p>
-          <strong>If a procurement process requires a held certification, we will not pass it
-          today.</strong> We would rather you know that before the questionnaire than after it.
+          <strong>Upfront procurement clarity:</strong> ACQI is in active beta and does not present itself as holding
+          independent compliance certifications today. If your procurement policy mandates a held certificate right now,
+          we tell you immediately so we never waste your team's time.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">IV</span>
-        <h2 class="section__title">Vulnerability handling and disclosure</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">04</span>
+        <h2 class="section__title">Vulnerability disclosure</h2>
       </div>
-      <div class="cols cols--2">
+      <div class="cols cols--2" data-reveal>
         <div class="prose">
           <p>
-            Dependencies are pinned and reviewed on a weekly cadence. Every release passes an
-            automated dependency audit and a signed build. A severity-one issue in a shipped
-            version triggers a security release, not a scheduled one.
+            We pin and review software dependencies regularly and treat severe security defects in shipped builds as
+            immediate out-of-band releases rather than waiting for the next scheduled update.
           </p>
           <p>
-            We accept reports from anyone. Send them to
-            <a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a>, ideally with a
-            reproduction. We will acknowledge within two working days, tell you what we intend
-            to do, and credit you if you want credit.
+            If you discover a potential vulnerability in this website, our installer or a product build, please email our
+            Security &amp; Privacy Desk at <a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a> with a clear
+            description and steps to reproduce. Please avoid sending live credentials or sensitive estate records in the
+            first message; we will arrange a suitable channel if further detail is needed.
           </p>
           <p class="mb-0">
-            We will not pursue a researcher who acts in good faith, stays within the scope of
-            their own installation or this website, and gives us a reasonable window before
-            publishing. There is no paid bounty programme at this time.
+            We acknowledge reports within two working days and will not take legal action against researchers who act in
+            good faith, stay within scope and give us a reasonable window to remediate before publishing.
           </p>
         </div>
         <div>
           <dl class="defs">
-            <div><dt>Contact</dt><dd><a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a></dd></div>
-            <div><dt>Machine readable</dt><dd><a href="/.well-known/security.txt">/.well-known/security.txt</a></dd></div>
-            <div><dt>Acknowledgement</dt><dd>Two working days</dd></div>
-            <div><dt>In scope</dt><dd>This website, shipped product builds, the installer and update channel</dd></div>
-            <div><dt>Out of scope</dt><dd>Customer-operated infrastructure, third-party cloud services, social engineering</dd></div>
+            <div><dt>Security Desk</dt><dd><a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a></dd></div>
+            <div><dt>security.txt</dt><dd><a href="/.well-known/security.txt">/.well-known/security.txt</a></dd></div>
+            <div><dt>Response window</dt><dd>Acknowledgement within two working days</dd></div>
+            <div><dt>In scope</dt><dd>acqi.tech, shipped ACQI builds, installer packages and update channel</dd></div>
+            <div><dt>Out of scope</dt><dd>Customer-operated environments, third-party cloud platforms and social engineering</dd></div>
           </dl>
         </div>
       </div>
@@ -179,22 +205,22 @@ import { SITE } from '../site';
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">V</span>
+      <div class="section__head" data-reveal>
+        <span class="section__num">05</span>
         <h2 class="section__title">Subprocessors</h2>
       </div>
-      <div class="cols cols--sidebar">
-        <p class="lede mb-0">For the product: none. For this website: one.</p>
+      <div class="cols cols--sidebar" data-reveal>
+        <p class="lede mb-0">Installed software: none. This public website: Microsoft Azure.</p>
         <div>
           <p>
-            <strong>Microsoft Azure Static Web Apps</strong> hosts this site and runs the two
-            functions behind the contact form and the preview gate. It processes request logs and
-            the contents of a contact submission. Region: West US 2. No other processor receives
-            data from this site.
+            <strong>Microsoft Azure Static Web Apps</strong> hosts acqi.tech and runs the serverless endpoints behind
+            our contact form and private preview gate (West US 2 region). Operational request logs and submitted contact
+            enquiries pass through this host.
           </p>
           <p class="mb-0">
-            The product itself has no subprocessors, because it runs in your environment. If that
-            ever changes, this page changes first.
+            The installed ACQI application has no subprocessors of its own because it runs entirely on your own
+            infrastructure. If you choose to connect ARIA to your own Azure deployment, that relationship sits directly
+            between your organisation and Microsoft.
           </p>
         </div>
       </div>

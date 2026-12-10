@@ -1,74 +1,56 @@
 ---
-title: "Plan migration waves by dependency, not by department"
-description: "Departmental waves look tidy on a slide and fail in cut-over. A dependency-first sequence is uglier and survives."
-updated: "2026-11-10"
+title: "Plan integration waves by dependency, not by department"
+description: "Departmental waves look neat on a steering slide and break during cut-over. Sequencing by technical dependency survives contact with reality."
+updated: "2026-12-10"
 order: 4
-topic: "Migration"
+topic: "Planning"
 ---
 
-The first draft of almost every migration plan is organised by department. Finance goes first
-because finance is small. Then HR, then operations, then engineering last because engineering
-complains the loudest.
+The first draft of almost every integration schedule is grouped neatly by business unit: finance in Wave 1, HR in
+Wave 2, operations in Wave 3 and engineering last. It is easy to present to executives, and it breaks almost
+immediately when technical dependencies cross team boundaries.
 
-Departmental waves are popular because they are easy to explain to people who are not doing the
-work. They also fail for a structural reason: departments share dependencies, and a dependency cut
-in half breaks both halves.
+## What actually constrains an integration wave
 
-## What actually constrains a wave
+**Identity prerequisites.** Every downstream application depends on authentication. Until users, groups and
+service principals are cleanly mapped into the destination estate, dependent systems cannot be verified.
 
-**Identity.** Everything authenticates. Until a user, group or service principal exists in the
-target with a resolvable identity, nothing downstream can be tested. Identity is almost always
-wave zero, and it is almost never finished when the plan says it is.
+**Mail routing and shared directory objects.** Distribution lists, shared mailboxes, calendar delegations and
+application SMTP relays link teams together across departments. Splitting closely coupled mail groups across
+waves causes silent delivery failures that are hard to spot early.
 
-**Mail flow and directory dependencies.** Distribution lists, shared mailboxes, calendar
-delegation, SMTP relays and application mail senders form a graph. Cut a node in the middle and
-mail disappears silently, which is worse than failing loudly.
+**Application and data coupling.** An application owned by one department frequently shares a database, API or
+identity provider administered by another. Moving one half without mapping the dependency leaves staff able to
+sign in but unable to finish their work.
 
-**Application coupling.** An application has an owner in one department and a database
-administrator in another. Moving the front end without the data tier produces a working login and
-a broken screen.
+**Network and site readiness.** Workstations and branch offices depend on DNS, routing, certificates and endpoint
+management rules that run on physical lead times rather than slide-deck dates.
 
-**Network and site.** A device cannot be re-enrolled before its subnet, proxy and certificate
-trust are in place. Site-level prerequisites are physical and slow, and they set the real
-timetable.
+**Contracts and third-party lead times.** Licences, vendor support windows and data-processing addenda often carry
+multi-week notice periods. Treating them as schedule constraints early avoids last-minute stalls.
 
-**Vendor and contract.** Some workloads cannot move before a contract change, a licence
-assignment or a third-party maintenance window. These lead times are weeks, not hours, and they
-belong in the plan as constraints rather than surprises.
+## Building a dependency-led sequence
 
-## How to build the sequence
+Start from the real estate graph rather than the organisation chart:
 
-Start from the dependency graph, not from the org chart.
+1. List the workloads and services in scope from verified discovery records.
+2. Document every prerequisite for each workload: identity, network, shared data, contracts and upstream apps.
+3. Map the dependencies so no workload is scheduled ahead of a service it relies on.
+4. Group workloads by genuine readiness date and constraint profile.
+5. Name waves transparently after their scope and readiness criteria rather than pretending an entire department
+   moves in one clean block.
 
-1. List the workloads to move.
-2. For each, list what must be true before it can move: identity, network, data, contract,
-   application dependency.
-3. Draw the edges. Anything with an edge to another workload cannot move in an earlier wave
-   unless the dependency is satisfied another way.
-4. Group by readiness date, not by department.
-5. Name each wave after its constraint, not its business unit. "Wave 2: identity-dependent
-   workloads with no vendor lead time" is honest. "Wave 2: Finance" hides the constraint.
+## Keeping communication simple
 
-The result cuts across departments. Finance users appear in three waves. That is inconvenient for
-communication and correct for delivery.
+Even when technical waves cut across departments, employees still deserve simple, clear communication about when
+their own tools change. Separate the engineering delivery sequence from the communication view: generate a clear
+team-by-team calendar derived from the real dependency plan, rather than bending the technical plan to match an
+org chart.
 
-## Where departmental grouping is still right
+## Two questions to test any wave boundary
 
-Communication. People want to know when their work is affected, and "your department is spread
-across waves two, four and six" is a harder message than "you are in wave two".
+First: **what breaks if this wave moves while the next wave stays behind?** If a critical dependency sits in a
+later wave, adjust the boundary now while changes are inexpensive.
 
-Handle it by separating the delivery sequence from the communication sequence. Publish a per-team
-view of the waves that affect it, derived from the real plan. Do not bend the plan to make the
-view simpler.
-
-## The test of a wave plan
-
-Ask of any wave: **what would break if we moved this half now?**
-
-If the answer includes a workload in a later wave, the boundary is wrong. Move the boundary, not
-the workload.
-
-Ask also: **what has to be true before this wave can start, and who owns each item?**
-
-If the list of prerequisites is empty, the wave was defined by convenience. Every real wave has at
-least three things that must be true first, and at least one of them is late.
+Second: **what must be verified before this wave gets a green light, and who signs off each item?** Every credible
+wave has concrete entry criteria and named owners well before the weekend arrives.

@@ -1,163 +1,198 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
 
 const engagements = [
   {
-    title: 'Deployment',
-    lead: 'Install, connect, prove it reads.',
-    body: 'Environment review, credential design, service host build, a pilot collector run against a non-production slice, then production scope. Ends with your operators running a discovery cycle unaided.',
-    deliverable: 'Working installation, run book, credential register',
-    duration: '2 to 4 weeks elapsed',
+    title: 'Assisted deployment',
+    lead: 'Install, connect read-only access and verify collection.',
+    body: 'We work with your infrastructure and security teams through environment checks, least-privilege credential setup, a pilot run on a narrow scope, and full production collection until your operators run cycles independently.',
+    deliverable: 'Installed workspace, operator runbook and signed credential register',
+    duration: '2 to 4 weeks',
   },
   {
-    title: 'Estate read',
-    lead: 'A diligence-grade picture without a licence.',
-    body: 'A fixed-scope discovery and consolidation engagement. We install, run the collectors you authorise, consolidate the estate and hand over the record with its evidence. Useful when the deal may not close and a full licence is premature.',
-    deliverable: 'Estate record, conflict register, evidence archive',
-    duration: '3 to 6 weeks elapsed',
+    title: 'Diligence estate read',
+    lead: 'An evidence-backed IT review for a live transaction.',
+    body: 'A fixed-scope discovery and consolidation engagement when a deal is still in exclusivity or due diligence and an annual software licence would be premature. Everything runs inside your environment and hands over cleanly.',
+    deliverable: 'Consolidated estate record, open conflict register and evidence archive',
+    duration: '3 to 6 weeks',
   },
   {
-    title: 'Integration engineering',
-    lead: 'Collectors and exports for systems we do not cover.',
-    body: 'Custom collector development against your internal systems, or an export pipeline into your data platform, CMDB or reporting stack. Built to the same provenance rules as the shipped collectors.',
-    deliverable: 'Collector package, tests, documentation',
+    title: 'Custom connectors & exports',
+    lead: 'Bring bespoke internal systems into the same record.',
+    body: 'Development of read-only collectors for specialist ERP, line-of-business or legacy systems, or clean export pipelines into your existing CMDB, BI platform or data warehouse.',
+    deliverable: 'Tested connector package, schema documentation and handover notes',
     duration: 'Scoped per system',
   },
   {
-    title: 'Migration delivery support',
-    lead: 'An engineer in the room for the parts that hurt.',
-    body: 'Wave design, mapping review, rehearsal analysis, cut-over command and hypercare. We support your programme; we do not take ownership of your tenant.',
-    deliverable: 'Wave plan, rehearsal report, cut-over log',
-    duration: 'Per wave or per programme',
+    title: 'Day-1 & integration planning',
+    lead: 'Turn raw discovery into a realistic, dependency-led plan.',
+    body: 'Senior engineering support to map application couplings, design dependency-ordered waves, build readiness checklists and prepare governance gates alongside your programme team and chosen migration specialists.',
+    deliverable: 'Dependency map, wave plan, readiness criteria and risk log',
+    duration: 'Per deal or per phase',
   },
   {
-    title: 'Enablement',
-    lead: 'Make the internal team self-sufficient.',
-    body: 'Operator training for discovery, consolidation, assessment and migration surfaces, plus administrator training for roles, policy and evidence retention.',
-    deliverable: 'Training record, operator handbook',
+    title: 'Team enablement',
+    lead: 'Practical hands-on training for your operators and admins.',
+    body: 'Focused workshops covering scoped discovery, conflict resolution, licensing analysis, diligence reporting and role-based administration so your internal team owns the platform confidently.',
+    deliverable: 'Operator handbook and recorded session walkthroughs',
     duration: '2 to 5 days',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Scoping conversation',
+    body: 'A direct 30-minute call with Lukian and an engineer to cover the systems involved, your security boundaries and your deal timetable. No sales script.',
+  },
+  {
+    num: '02',
+    title: 'Clear written scope',
+    body: 'A concise statement of work detailing what is included, what your team provides, what sits outside scope and the exact assumptions behind the estimate.',
+  },
+  {
+    num: '03',
+    title: 'Time-boxed access',
+    body: 'Your administrators provision the host and read-only credentials. ACQI never holds standing vendor access to any customer environment.',
+  },
+  {
+    num: '04',
+    title: 'Inspectable milestones',
+    body: 'Each stage ends with a tangible artefact you can verify: a verified install, a clean pilot collection and a consolidated estate record you can query.',
+  },
+  {
+    num: '05',
+    title: 'Clean handover',
+    body: 'We leave your team with clear runbooks, full documentation and direct access to a named engineer during your support window.',
   },
 ];
 ---
 
 <Base
   title="Services"
-  description="Deployment, estate read, integration engineering, migration delivery support and enablement for ACQI installations."
+  description="Assisted deployment, diligence estate reviews, custom connectors, Day-1 planning support and operator enablement for ACQI installations."
 >
   <section class="article-head">
     <div class="wrap">
       <p class="micro micro--red mb-1 reveal">Services</p>
-      <h1 class="reveal reveal-2">Software that arrives with the people who know how to land it.</h1>
+      <h1 class="reveal reveal-2">Installed software, backed by the engineers who built it.</h1>
       <p class="lede reveal reveal-3">
-        An installed product needs an installation. These are the engagements we run, what each
-        one produces, and how long it takes. Everything is quoted against a scope; nothing here
-        is a fixed public price, because a number without scope is a marketing device.
+        Because ACQI runs inside your own environment rather than a hosted cloud, every engagement starts with a clear
+        technical scope. Here is how we help teams deploy quickly, run clean diligence reads and hand over confidently.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">I</span>
-        <h2 class="section__title">Engagements</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">01</span>
+        <h2 class="section__title">How we work with customer teams</h2>
       </div>
 
-      <table class="table">
-        <caption>Service catalogue</caption>
-        <thead>
-          <tr>
-            <th scope="col">Engagement</th>
-            <th scope="col">What it is</th>
-            <th scope="col">You receive</th>
-            <th scope="col">Typical duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          {engagements.map((e) => (
+      <div class="table-wrap" data-reveal>
+        <table class="table">
+          <caption>Engagement catalogue</caption>
+          <thead>
             <tr>
-              <th scope="row">{e.title}</th>
-              <td>
-                <strong>{e.lead}</strong><br />
-                {e.body}
-              </td>
-              <td>{e.deliverable}</td>
-              <td class="nowrap">{e.duration}</td>
+              <th scope="col">Engagement</th>
+              <th scope="col">What it covers</th>
+              <th scope="col">What you receive</th>
+              <th scope="col">Typical duration</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {engagements.map((e) => (
+              <tr>
+                <th scope="row">{e.title}</th>
+                <td>
+                  <strong>{e.lead}</strong><br />
+                  {e.body}
+                </td>
+                <td>{e.deliverable}</td>
+                <td class="nowrap">{e.duration}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">II</span>
+      <div class="section__head" data-reveal>
+        <span class="section__num">02</span>
         <h2 class="section__title">How an engagement runs</h2>
       </div>
-      <div class="cols cols--2">
-        <ol class="prose" style="padding-left:1.15rem">
-          <li>
-            <strong>Scoping call.</strong> The target estate, the timetable, the systems in
-            scope, the people who will operate the product. No slides.
-          </li>
-          <li>
-            <strong>Written scope.</strong> A short document listing what we will do, what you
-            will do, what is explicitly out of scope, and the assumptions we are relying on.
-          </li>
-          <li>
-            <strong>Environment access.</strong> Your team provisions the hosts and the
-            credentials. We never hold standing access to a customer environment.
-          </li>
-          <li>
-            <strong>Delivery in slices.</strong> Each slice ends with something you can inspect:
-            an installation that runs, a pilot that reads, a record you can query.
-          </li>
-          <li>
-            <strong>Handover.</strong> A run book your team can follow without us, and a named
-            engineer for the support period.
-          </li>
-        </ol>
-        <div>
-          <div class="note">
-            <p>
-              <strong>We do not run production cut-overs for you.</strong> Migration execution
-              belongs to the customer's change process. Our role is to prepare the plan, prove
-              it in rehearsal, and stand beside the operator during the window.
-            </p>
-          </div>
-          <p class="mt-2">
-            Access to a customer environment is granted per engagement, time-boxed, and revoked
-            at handover. Where remote access is required it is brokered through your own
-            privileged access tooling, not ours.
+      <div class="cols cols--3" data-reveal>
+        {steps.map((step) => (
+          <article class="card">
+            <p class="micro micro--red mb-1">Step {step.num}</p>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+        <article class="card" style="border-top-color: var(--red);">
+          <p class="micro micro--red mb-1">Clear boundaries</p>
+          <h3>Your change control stays yours</h3>
+          <p>
+            ACQI prepares the evidence, dependency map and readiness checks. Production changes and workload cut-overs
+            remain under your own change process and specialist delivery tools.
           </p>
-          <p class="mb-0">
-            <a class="linkarrow" href="/contact/">Ask for a scope</a>
-          </p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">III</span>
-        <h2 class="section__title">Working terms</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">03</span>
+        <h2 class="section__title">Commercial & confidentiality principles</h2>
       </div>
-      <div class="cols cols--3">
+      <div class="cols cols--3" data-reveal>
         <div class="card">
-          <h3>Sizing</h3>
-          <p>Engagements are sized from the estate, not from headcount. A 4,000-seat estate with three source systems is smaller than a 900-seat estate with fourteen.</p>
+          <h3>Scoped to complexity, not vanity metrics</h3>
+          <p>
+            We size engagements from the real number of source systems, tenants and security boundaries involved. A
+            4,000-person estate on three tidy platforms is far simpler than an 800-person estate spread across fourteen.
+          </p>
         </div>
         <div class="card">
-          <h3>Change control</h3>
-          <p>Scope changes are priced before work starts, in writing. We do not bill discovery of a problem we should have found at scoping.</p>
+          <h3>Transparent change control</h3>
+          <p>
+            Any change to scope is agreed and quoted in writing before work starts. We do not pass along surprise bills
+            for baseline questions we should have surfaced during scoping.
+          </p>
         </div>
         <div class="card">
-          <h3>Confidentiality</h3>
-          <p>Mutual NDA before environment access. Findings from your estate are yours. We do not reference your engagement, sector or outcomes without written permission.</p>
+          <h3>Strict transaction confidentiality</h3>
+          <p>
+            Every engagement runs under mutual NDA before environment access begins. Your estate data belongs solely to
+            you, and we never reference your deal or sector publicly without explicit written consent.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel mt-3" data-reveal>
+        <div class="cols cols--2">
+          <div>
+            <p class="micro micro--red mb-1">Next step</p>
+            <h2 class="mb-1">Need a scope for an upcoming transaction?</h2>
+            <p class="mb-0">
+              Share a short summary of the systems involved and your timeline. We will come back promptly with an honest
+              view of what fits and what it would take.
+            </p>
+          </div>
+          <div>
+            <p>
+              Reach our ACQI Front Desk directly at <a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a>
+              or send details through our contact form.
+            </p>
+            <a class="btn btn--solid" href="/contact/">Request a scoping call</a>
+          </div>
         </div>
       </div>
     </div>

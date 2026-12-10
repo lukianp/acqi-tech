@@ -1,0 +1,58 @@
+---
+import { LIFECYCLE_STAGES } from '../data/platform';
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'lifecycle' } = Astro.props;
+---
+
+<div class="lifecycle" data-tab-group>
+  <div class="lifecycle__rail" role="tablist" aria-label="Five stages of acquisition intelligence">
+    {LIFECYCLE_STAGES.map((stage, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${idPrefix}-tab-${stage.id}`}
+        aria-controls={`${idPrefix}-panel-${stage.id}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        tabindex={idx === 0 ? 0 : -1}
+        class={`stage-btn ${idx === 0 ? 'is-active' : ''}`}
+      >
+        <span class="stage-btn__num">Stage {stage.num}</span>
+        <span class="stage-btn__title">{stage.title}</span>
+        <span class="stage-btn__short">{stage.short}</span>
+      </button>
+    ))}
+  </div>
+
+  {LIFECYCLE_STAGES.map((stage, idx) => (
+    <div
+      role="tabpanel"
+      id={`${idPrefix}-panel-${stage.id}`}
+      aria-labelledby={`${idPrefix}-tab-${stage.id}`}
+      class="stage-panel"
+      hidden={idx !== 0}
+    >
+      <div class="cols cols--2">
+        <div>
+          <p class="micro micro--red mb-1">Stage {stage.num} · Primary owner: {stage.owner}</p>
+          <h3 class="mb-1">{stage.headline}</h3>
+          <p>{stage.summary}</p>
+          <div class="note mt-2">
+            <p><strong>Core question answered:</strong> {stage.question}</p>
+          </div>
+        </div>
+        <div>
+          <p class="micro mb-1">What your team walks away with</p>
+          <ul class="stack-list">
+            {stage.outputs.map((out) => (
+              <li>{out}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

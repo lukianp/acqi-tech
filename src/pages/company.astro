@@ -1,125 +1,130 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
+
+const principles = [
+  {
+    title: 'Honest evidence over tidy slides',
+    body: 'If a discovery module did not run or lacked permission, ACQI says so clearly instead of implying the picture is complete. Knowing what you have not yet seen is just as important as what you have.',
+  },
+  {
+    title: 'Built to stay inside your boundary',
+    body: 'Sensitive acquisition records belong on infrastructure you control, not routed through a third-party cloud. Local execution is not an afterthought; it shapes the entire architecture.',
+  },
+  {
+    title: 'Designed alongside existing tools',
+    body: 'ACQI does not try to replace your mailbox-migration tools, virtual data room, identity-governance platform or CMDB. It sits earlier in the chain to create the accurate, connected picture those tools rely on.',
+  },
+  {
+    title: 'Transparent commercial & beta status',
+    body: 'We publish what works today, what is partial and what is on hold. No invented logos, no borrowed certifications and no overstated timelines.',
+  },
+  {
+    title: 'Reversible decisions & open exits',
+    body: 'Consolidation matches can be reversed, approvals record named owners, and your entire database remains documented and exportable whenever you need it.',
+  },
+  {
+    title: 'Direct access to the people building it',
+    body: 'No sales queues, chatbots or automated nurture sequences. When you write to ACQI, your message goes straight to Lukian and our engineering team.',
+  },
+];
 ---
 
 <Base
   title="Company"
-  description="ACQI Technologies is in formation. What we are building, how we intend to operate, and what we will not do."
+  description="Why ACQI exists, how the platform grew out of real M&A integration work, and where the company stands today."
 >
   <section class="article-head">
     <div class="wrap">
-      <p class="micro micro--red mb-1 reveal">Company</p>
-      <h1 class="reveal reveal-2">A company in formation, saying so on its own website.</h1>
+      <p class="micro micro--red mb-1 reveal">About ACQI</p>
+      <h1 class="reveal reveal-2">What did we actually acquire?</h1>
       <p class="lede reveal reveal-3">
-        ACQI Technologies is not yet an incorporated entity. That fact appears in the footer of
-        every page until it stops being true. This page explains what exists, what does not, and
-        what we are building toward.
+        ACQI grew out of a practical problem that kept repeating across acquisitions and integrations: nearly every
+        post-deal tool assumes you already understand the technology estate you just bought. In practice, that is
+        usually where the hard work starts.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">I</span>
-        <h2 class="section__title">What we are building</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">01</span>
+        <h2 class="section__title">How ACQI started</h2>
       </div>
-      <div class="cols cols--sidebar">
+      <div class="cols cols--sidebar" data-reveal>
         <div>
           <p class="lede mb-0">
-            Software that reads an acquisition target's technology estate and keeps that reading
-            usable from the first diligence request to the last post-close ticket.
+            Before there was a product name, there were practical read-only scripts built to answer the exact questions
+            that stall real M&amp;A programmes.
           </p>
         </div>
         <div class="prose">
           <p>
-            Integration work is usually done twice. Once in diligence, by people building a
-            spreadsheet under time pressure. Again after close, by people who cannot see the
-            spreadsheet and do not trust it. The cost is not the duplicated effort. It is the
-            decisions taken on the second reading that contradict the first.
+            In most transactions, the technology picture arrives late and fragmented across spreadsheets, data-room
+            exports, questionnaires and workshops. One team assembles a diligence pack under time pressure; another
+            team inherits the estate after completion, cannot verify the spreadsheets, and ends up discovering the same
+            systems all over again.
           </p>
           <p>
-            We think the fix is structural: one evidence set, with provenance, that every later
-            stage reads from. That is the whole product thesis. Everything in
-            <a href="/platform/">the platform</a> follows from it.
+            Our early collectors ran directly inside the environment being examined so sensitive inventories never had
+            to leave the perimeter. Over time, it became clear that raw technical exports were only half the answer.
+            Deal teams, finance leads and IT directors needed those technical findings connected directly to
+            commercial assumptions, licence renewals, security risks and Day-1 dependencies.
           </p>
           <p class="mb-0">
-            We also think it has to run inside the customer's boundary. A target's estate is not
-            something to route through a vendor's tenancy during a live transaction. That
-            constraint shapes the architecture, the commercial model and the way we support
-            customers.
+            That is why ACQI exists today: one installed workspace that gathers evidence from the source estate,
+            resolves how both organisations fit together, and preserves every decision from early diligence into
+            post-close operations.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">II</span>
-        <h2 class="section__title">How we intend to operate</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">02</span>
+        <h2 class="section__title">How we operate</h2>
       </div>
-      <div class="cols cols--3">
-        <div class="card">
-          <h3>Say the uncomfortable thing early</h3>
-          <p>If a gap in the product loses us a deal, that is cheaper than a customer discovering the gap in week six. The status page exists for this reason.</p>
-        </div>
-        <div class="card">
-          <h3>No borrowed credibility</h3>
-          <p>No customer logos before there are customers who have agreed to be named. No certification badges before the certificate exists. No invented adoption figures.</p>
-        </div>
-        <div class="card">
-          <h3>Confidentiality is the product</h3>
-          <p>We handle estate data for a living. A customer's sector, deal and findings are not marketing material, and permission to mention them is asked in writing or not at all.</p>
-        </div>
-        <div class="card">
-          <h3>Small surface, deep function</h3>
-          <p>We would rather cover five stages properly than fifteen badly. The product should not have a surface that exists only to fill a menu.</p>
-        </div>
-        <div class="card">
-          <h3>Reversible by default</h3>
-          <p>Merges can be undone. Migration actions are approved, not automatic. Exports are documented. A customer should always be able to leave.</p>
-        </div>
-        <div class="card">
-          <h3>Write it down</h3>
-          <p>Decisions, assumptions and conflicts are recorded with an owner. Undocumented decisions are the reason the second reading of an estate disagrees with the first.</p>
-        </div>
+      <div class="cols cols--3" data-reveal>
+        {principles.map((p) => (
+          <article class="card">
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">III</span>
-        <h2 class="section__title">Current position</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">03</span>
+        <h2 class="section__title">Where the company stands today</h2>
       </div>
-      <dl class="defs">
+      <dl class="defs" data-reveal>
         <div>
-          <dt>Legal status</dt>
-          <dd>In formation. No company number, registered office or VAT registration exists yet. Contracts are made with the founders personally until incorporation.</dd>
+          <dt>Corporate status</dt>
+          <dd>ACQI Technologies is currently in formation ahead of UK incorporation. Until registration completes, agreements are made with the founders directly and novate onto the incorporated entity on the same terms.</dd>
         </div>
         <div>
           <dt>Product stage</dt>
-          <dd>Active development with design partners. Paid production deployments begin after the entity exists and the first security review is complete.</dd>
+          <dd>Founder-led and in active beta with early design partners. We welcome conversations with buyers, PE operating teams and IT leaders evaluating real acquisition workflows.</dd>
         </div>
         <div>
           <dt>Funding</dt>
-          <dd>Founder-funded. No round has closed and no investor is announced. If that changes, it will be stated here with the date.</dd>
-        </div>
-        <div>
-          <dt>Team</dt>
-          <dd>Founder-led, with a small number of contract engineers. We do not publish headcount as a credibility signal.</dd>
+          <dd>Founder-funded, focused on shipping practical capability with real customer estates.</dd>
         </div>
         <div>
           <dt>Certifications</dt>
-          <dd>None held. See <a href="/security/">security</a> for what is planned and when.</dd>
+          <dd>ISO 27001, SOC 2 Type II and Cyber Essentials are planned after incorporation and are not currently held. See <a href="/security/">Security</a> for full detail.</dd>
         </div>
         <div>
-          <dt>Trading name</dt>
-          <dd>ACQI Technologies. The wordmark and the name are used by the founders ahead of incorporation.</dd>
+          <dt>Direct operations</dt>
+          <dd>We run lean, autonomous operations behind plain functional desks, always paired with a direct line straight to Lukian and the engineering team.</dd>
         </div>
       </dl>
     </div>
@@ -127,20 +132,23 @@ import { SITE } from '../site';
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="panel">
+      <div class="panel panel--optical" data-reveal>
         <div class="cols cols--2">
           <div>
-            <p class="micro micro--red mb-1">Contact</p>
-            <h2 class="mb-1">One address reaches a person.</h2>
+            <p class="micro micro--cyan mb-1">Talk to us directly</p>
+            <h2 class="mb-1">No phone trees, no sales gatekeepers.</h2>
             <p class="mb-0">
-              There is no support portal and no ticket queue yet. Mail goes to a founder and is
-              answered by one.
+              Whether you want to walk through an upcoming acquisition, request access to our sample workspace preview,
+              or discuss a design-partner pilot, your note goes straight to Lukian and the team.
             </p>
           </div>
           <div>
-            <p class="mb-1"><a href={`mailto:${SITE.generalEmail}`}>{SITE.generalEmail}</a> for everything commercial.</p>
-            <p class="mb-1"><a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a> for vulnerabilities and security questions.</p>
-            <p class="mb-0"><a href="/contact/">Contact form</a>, if you would rather not use mail.</p>
+            <p class="mb-1"><strong>ACQI Front Desk:</strong> <a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a></p>
+            <p class="mb-1"><strong>Security &amp; Privacy Desk:</strong> <a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a></p>
+            <div class="hero-optical__actions mt-2">
+              <a class="btn btn--optical-primary" href="/contact/">Send a message</a>
+              <a class="btn btn--optical-ghost" href="/preview/">Open product preview</a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,0 +1,71 @@
+---
+import { PRODUCT_SLIDES } from '../data/platform';
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'showcase' } = Astro.props;
+---
+
+<div class="showcase" data-tab-group>
+  <div class="showcase__tabs" role="tablist" aria-label="Product workspace views">
+    {PRODUCT_SLIDES.map((slide, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${idPrefix}-tab-${slide.id}`}
+        aria-controls={`${idPrefix}-panel-${slide.id}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        tabindex={idx === 0 ? 0 : -1}
+        class={`tab-pill ${idx === 0 ? 'is-active' : ''}`}
+      >
+        {slide.tab}
+      </button>
+    ))}
+  </div>
+
+  {PRODUCT_SLIDES.map((slide, idx) => (
+    <div
+      role="tabpanel"
+      id={`${idPrefix}-panel-${slide.id}`}
+      aria-labelledby={`${idPrefix}-tab-${slide.id}`}
+      class={`showcase__panel ${idx === 0 ? 'is-active' : ''}`}
+      hidden={idx !== 0}
+    >
+      <div class="hero-frame">
+        <div class="hero-frame__bar">
+          <div class="hero-frame__dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="hero-frame__caption">{slide.tab}</span>
+          <span class="zoom-hint">Click to expand</span>
+        </div>
+        <button
+          type="button"
+          class="hero-frame__img-btn"
+          data-lightbox-src={slide.image}
+          data-lightbox-alt={slide.alt}
+          data-lightbox-cap={slide.caption}
+          aria-label={`Expand ${slide.tab} screenshot`}
+        >
+          <img src={slide.image} alt={slide.alt} loading={idx === 0 ? 'eager' : 'lazy'} decoding="async" />
+        </button>
+        <div class="hero-frame__foot">
+          <span>{slide.caption}</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="micro micro--cyan mb-1">{slide.eyebrow}</p>
+        <h3>{slide.title}</h3>
+        <p>{slide.summary}</p>
+        <ul class="showcase__list">
+          {slide.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  ))}
+</div>

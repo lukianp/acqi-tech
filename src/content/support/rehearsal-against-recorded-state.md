@@ -1,67 +1,53 @@
 ---
-title: "Rehearse the cut-over against recorded state, not a spreadsheet"
-description: "A rehearsal that reads a plan tests the plan's grammar. A rehearsal that reads the estate tests whether it would have worked."
-updated: "2026-11-10"
+title: "Test Day-1 plans against recorded estate state, not just a runbook"
+description: "Reading through a runbook checks whether the steps make sense on paper. Testing against recorded estate evidence shows what would actually fail."
+updated: "2026-12-10"
 order: 5
-topic: "Migration"
+topic: "Planning"
 ---
 
-Cut-over rehearsals usually test the wrong thing. The team walks through the runbook, ticks each
-step, and reports that the plan is sound. What they have demonstrated is that the runbook is
-readable. They have not demonstrated that the estate would survive it.
+Many Day-1 rehearsals check the wrong layer. The programme team gathers on a call, reads through the runbook line
+by line, confirms each step has an owner, and declares the plan rehearsed. That proves the document is coherent,
+not that the live estate matches its assumptions.
 
-## Two kinds of rehearsal
+## Two complementary kinds of rehearsal
 
-**A plan rehearsal** reads the runbook and asks whether each step is possible in principle. It
-catches missing steps, wrong owners and unrealistic timings. It is cheap and worth doing.
+**A runbook walkthrough** reviews sequence, timing, escalations and handover responsibilities. It is fast,
+practical and catches missing owners or conflicting schedules.
 
-**An estate rehearsal** reads the recorded estate and asks what each step would actually do to it.
-It catches the things that break cut-overs: an identity mapping with no target, a distribution
-list with a member who no longer exists, a site with no subnet in the target, a service account
-whose credential expires during the window.
+**An estate-state check** tests your mappings and prerequisites directly against the latest discovered inventory.
+It flags real blockers ahead of time: an identity mapping with no matching account in the destination estate, a
+shared mailbox referencing departed owners, a branch site missing network routing, or an expiring service
+credential scheduled to lapse during the window.
 
-The second is the one that saves the weekend. The first is the one that usually happens.
+Running both turns readiness from an opinion into a verifiable checklist.
 
-## What an estate rehearsal needs
+## What a reliable estate check requires
 
-The rehearsal is only as good as the record it reads. To be worth running, the record must have:
+To produce trustworthy findings, the underlying record needs four qualities:
 
-- **Current entity state**, with the timestamp of the last successful read.
-- **Mappings**, explicit and testable, for identity, domain, site, permission and application.
-- **Dependency edges**, so the rehearsal can detect a step that runs before its prerequisite.
-- **Known gaps**, marked as gaps rather than as empty values.
+- **Fresh discovery timestamps**, showing clearly when each source system was last read.
+- **Explicit mappings** covering identities, domains, sites, permissions and key applications.
+- **Mapped dependencies**, so prerequisite ordering errors surface automatically.
+- **Honest gap markers**, distinguishing unread systems from genuinely empty ones.
 
-If any of these are missing, the rehearsal produces false confidence, which is worse than no
-rehearsal. A plan that has never been tested is treated with caution. A plan that has been
-"rehearsed" is treated as proven.
+If gaps are hidden as blank fields or zeros, a rehearsal creates false confidence, which is far riskier than
+knowing a section still needs work.
 
-## The output that matters
+## Turning checks into a clear action list
 
-An estate rehearsal should produce a list of findings, each with four fields:
+A good readiness check outputs a concise worklist rather than a narrative report. Each finding should show:
 
-1. The step that would fail.
-2. The entity it would fail on.
-3. The reason, traceable to the record.
-4. What would need to change for it to succeed.
+1. The planned step or wave affected.
+2. The exact entity, account or workload involved.
+3. The underlying evidence from the discovery record.
+4. The concrete fix and named owner needed to clear it.
 
-Findings should be resolvable: close the mapping, add the subnet, renew the credential, remove the
-stale member. A rehearsal that produces a narrative rather than a worklist has not finished.
+## Run twice before Day 1
 
-## Rehearse twice
+Run the first estate check early while schedules and scopes are still easy to adjust, and welcome a long list of
+findings: every issue caught three weeks out is one fewer fire on cut-over weekend.
 
-Run once early, when the plan is still cheap to change. Expect a long finding list and treat it as
-good news, because each finding is a failure that will not happen in production.
-
-Run again in the week before cut-over, against a refreshed record. The second run should be short.
-If it is not, either the estate has moved under the plan or the earlier findings were not actually
-closed.
-
-## What a rehearsal cannot tell you
-
-It cannot tell you whether a business process will tolerate the change. It cannot tell you whether
-the help desk will be overwhelmed on day one. It cannot tell you whether the vendor's support
-engineer will answer the phone at 02:00.
-
-Those are real risks, and they belong in the runbook as contingencies. But they are not
-substitutes for the mechanical check. Do the mechanical check first. It is the part that is
-knowable in advance.
+Run the second check in the final week against refreshed discovery data. That list should be short. If new
+conflicts appear late, you immediately know the source estate changed under your feet before you open the change
+window.

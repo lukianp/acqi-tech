@@ -1,75 +1,60 @@
 ---
-title: "Ten questions to ask before a vendor reads your target's estate"
-description: "A procurement checklist for installed discovery tools, written so that a wrong answer disqualifies rather than merely concerns."
-updated: "2026-11-10"
+title: "Ten questions to ask before a vendor inspects an acquired company's estate"
+description: "A practical procurement checklist for discovery and diligence software, designed to surface architectural limits early."
+updated: "2026-12-10"
 order: 9
 topic: "Procurement"
 ---
 
-A tool that reads an estate during a live transaction is being trusted with the most sensitive
-inventory in the deal. The questionnaire that usually accompanies that decision is a compliance
-form. These ten questions are different: each has an answer that should stop the engagement.
+Software that inventories an acquired company during a live transaction sees some of the most sensitive commercial
+and security information in the deal. Standard compliance questionnaires rarely uncover how a tool actually behaves
+in your network. These ten direct questions do.
 
-## 1. Where does the data physically live?
+## 1. Where does collected estate data physically live?
 
-The answer must name an environment the customer controls, with a region or a data centre. "In our
-cloud, encrypted" is not an answer to this question.
+Look for a concrete answer naming infrastructure your organisation controls. "Encrypted in our multi-tenant cloud"
+means your acquisition data leaves your boundary and enters the vendor's disclosure perimeter.
 
-## 2. Who can read it without the customer's involvement?
+## 2. Does the vendor hold any standing access?
 
-Look for standing vendor access, support tunnels and break-glass accounts. The acceptable answer is
-none, with a documented process for time-boxed access that the customer grants and revokes.
+Check for persistent support tunnels, managed agents or break-glass vendor accounts. The cleanest model is zero
+standing vendor access, with temporary access granted and revoked solely by your administrators.
 
-## 3. What leaves the environment, on what schedule, and can it be turned off?
+## 3. What outbound traffic leaves the environment, and can it be disabled?
 
-Licence checks and telemetry are fine. They must be enumerable, documented and disableable. If the
-vendor cannot list the outbound calls, they do not know their own product.
+Every outbound call should be listed clearly and toggleable. If a supplier cannot enumerate what their software
+sends outside your network, they do not have firm control over their own footprint.
 
-## 4. What is the credential model, and what is the maximum scope the product will ask for?
+## 4. How are read-only permissions scoped and enforced?
 
-Read-only is table stakes. The follow-up is whether the product enforces read-only or merely
-prefers it. Ask for the failure behaviour when a credential carries write scope.
+Read-only collection should be the baseline, with exact API permissions reviewed before scanning begins and clear
+audit logs recording which credential queried each system.
 
-## 5. Can the product run air-gapped, and what breaks when it does?
+## 5. Does it operate offline or air-gapped, and what changes when it does?
 
-Not "is it supported" but "what specifically stops working". Licensing, updates, identity and
-telemetry are the four usual casualties. Each needs a documented offline path.
+Ask specifically how licensing, updates, authentication and optional AI features behave without internet access.
 
-## 6. How is provenance recorded?
+## 6. Can you trace a single headline figure back to its raw source?
 
-The vendor should be able to show a single field, trace it to a source system, a credential and a
-timestamp, and demonstrate it in the product rather than in a slide.
+Ask to see provenance live in the product rather than on a slide: pick one entity or licence count and trace it
+back to the source system, run timestamp and credential that read it.
 
-## 7. What happens when two sources disagree?
+## 7. What happens when two authoritative sources disagree?
 
-The wrong answer is "we reconcile them". The right answer distinguishes agreed, conflicted and
-unreadable, and leaves the decision with a named person.
+Beware of tools that silently overwrite or average conflicting numbers. A trustworthy system distinguishes agreed
+facts, open conflicts and unread gaps so a named owner makes the call.
 
-## 8. How do we get our data out, in what format, and at what cost?
+## 8. How do we export our data when the deal or licence ends?
 
-Ask for the schema. Ask whether export is included in the licence or sold as a module. A product
-whose exit path is a paid feature has an exit price.
+Confirm whether database and evidence exports use open, documented formats and whether full export is included as
+standard rather than gated behind an add-on fee.
 
-## 9. What does the vendor do when they find a vulnerability?
+## 9. How are software vulnerabilities disclosed and patched?
 
-Look for a disclosure policy, an acknowledgement commitment and a security release process. A
-vendor with no published contact for security reports has not thought about it.
+Check for a published security contact, clear acknowledgement timelines and an out-of-band release process for
+critical defects.
 
 ## 10. What can the product not do today?
 
-This is the question that separates a supplier from a salesperson. A good answer is specific,
-names the limitation, and distinguishes planned from partial from absent.
-
-## How to score the answers
-
-Do not score out of ten. Sort the answers into three buckets:
-
-- **Disqualifying.** Data outside the customer's control, standing vendor access, undisclosed
-  outbound calls, no export path.
-- **Material.** Air-gap limitations, scope enforcement, provenance quality. These shape the
-  deployment plan and belong in the statement of work.
-- **Informational.** Everything else.
-
-A vendor who answers all ten plainly, including the uncomfortable ones, is easier to work with
-than one who answers nine well and deflects the tenth. The tenth answer predicts the behaviour of
-the relationship after signature.
+This is often the most revealing question in any evaluation. A supplier who states openly what is live, what is
+in beta and what is out of scope will give you far fewer surprises once your transaction is under way.

@@ -1,72 +1,52 @@
 ---
-title: "Identity is the first workload you migrate and the last one you finish"
-description: "Why the identity cut-over has no clean end date, and how to plan around that honestly."
-updated: "2026-11-10"
+title: "Identity is the first workstream you start and the last one you close"
+description: "Why identity consolidation rarely finishes on a single cut-over date, and how to plan honestly for the long tail."
+updated: "2026-12-10"
 order: 7
-topic: "Migration"
+topic: "Planning"
 ---
 
-Every migration plan puts identity in wave one. Almost none of them account for the fact that
-identity is still being migrated in the final week, months later, in ones and twos, usually by
-someone who has stopped calling it a migration.
+Almost every integration roadmap places identity in Wave 1. Yet months after the main workstream is marked
+complete, engineers are still resolving stray service accounts, legacy application bindings and external partner
+trusts one by one.
 
-## Why identity does not finish
+## Why identity behaves differently from other workloads
 
-Identity is not a workload. It is the substrate every other workload depends on. Migrating it
-means establishing, for every principal in the estate:
+Identity is not an isolated workload; it is the foundation every other system relies on. Preparing it cleanly
+across the source and destination estates means verifying five distinct elements for each principal:
 
-- an object in the target directory,
-- a credential or a federated trust,
-- group and role membership that preserves access,
-- a mail address and routing that preserves delivery,
-- and an owner who knows the principal exists.
+- a matched account in the destination directory,
+- working authentication and conditional access rules,
+- group and role memberships that preserve required permissions,
+- mail addressing and routing that keep communication flowing,
+- and a named human owner who knows why the account exists.
 
-The first four are mechanical and can be batched. The fifth is not. Service accounts, shared
-accounts, application identities and vendor accounts frequently have no living owner. They cannot
-be decommissioned safely and they cannot be migrated correctly without knowing what depends on
-them.
+The first four can be planned and structured systematically. The fifth is where hidden risk lives. Service
+accounts, shared mailboxes, scheduled-task credentials and vendor accounts often outlive the people who created
+them, so they cannot be retired or moved safely until their downstream dependencies are understood.
 
-## The consequence for the plan
+## Plan identity in two explicit phases
 
-Treat identity as two phases with different completion criteria.
+Treating identity as two phases with clear exit criteria prevents unrealistic schedules:
 
-**Phase one: bulk identity.** Users, groups, mailboxes, standard service accounts with known
-owners. This has a finish date and it is normally achievable. Define it as: every principal in
-scope exists in the target, authenticates, receives mail, and has the access the source granted.
+**Phase 1: Core workforce identities.** Named employees, standard distribution groups, shared resources and
+documented service accounts with confirmed owners. This phase has clear readiness criteria and a verifiable finish
+line.
 
-**Phase two: residual identity.** Unowned service accounts, legacy application identities,
-federated trusts with third parties, and the long tail nobody inventoried. This does **not** have a
-clean finish date. Define it instead as a managed queue with an owner, a weekly review, and a rule
-that nothing is decommissioned until its dependants are known.
+**Phase 2: Residual and non-human identities.** Unowned service principals, legacy application bindings, B2B
+external trusts and third-party automation accounts. Rather than pretending this tail disappears on Day 1, manage
+it as an explicit register with a named custodian, weekly review cadence and a clear rule that nothing is retired
+until its dependants are confirmed.
 
-Pretending phase two will complete on a date is how programmes end up with a "closed" identity
-workstream and a production incident six weeks later.
+## Build the residual register during discovery
 
-## What to collect early
+Surface unowned accounts early, while people who know the source estate are still available to answer questions.
+A practical residual register captures six columns: principal name, account type, last sign-in or token activity,
+known dependent apps, assigned custodian and agreed next step.
 
-Inventory the principals that have no owner before you migrate any of them. This is uncomfortable
-work: it means asking teams who does not exist on any org chart, and accepting "we do not know" as
-an answer for now.
+## Verify real work, not just sign-in
 
-The output is a residual register: principal, type, last activity, known dependants, current
-custodian, proposed disposition. That register is the phase two queue.
-
-## Access preservation is the hard part
-
-A user who can log in but cannot open the file share has not been migrated. Access is the product
-of group membership, delegation, permission inheritance and sometimes a local group on a server
-nobody remembers configuring.
-
-Test access by sample, per workload, before the wave closes. Pick five users per business unit and
-have them do their actual job. Not a login test. The task they perform on a Tuesday.
-
-## The day-one question
-
-On the morning after cut-over, someone will ask: **can everyone work?**
-
-If identity phase one is genuinely complete, the answer is mostly yes and the exceptions are
-known. If it is not, the answer is a queue, and the queue is being worked by people who are also
-handling the help desk.
-
-Plan for the second case. Have the residual register open, have a named owner for it, and have
-permission to spend the first week on exceptions rather than on the next wave.
+Being able to sign in to a laptop does not mean a user is ready for Day 1. Access depends on nested groups,
+application roles, SharePoint permissions and legacy server ACLs. Before declaring any group ready, test real
+day-to-day workflows with a small sample of users from each business function rather than stopping at a login
+check.

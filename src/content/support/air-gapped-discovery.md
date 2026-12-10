@@ -1,71 +1,52 @@
 ---
-title: "Air-gapped discovery: carrying evidence across the boundary"
-description: "When the target estate cannot reach the internet, the collection model changes. Here is what has to be designed."
-updated: "2026-11-10"
+title: "Air-gapped discovery: carrying evidence safely across the boundary"
+description: "When an acquired company's environment cannot reach the internet, discovery becomes a signed transfer workflow. Here is how to design it."
+updated: "2026-12-10"
 order: 8
 topic: "Architecture"
 ---
 
-Some estates cannot be read from outside. Defence, critical national infrastructure, regulated
-manufacturing and a surprising number of mid-market environments run collections that have no
-outbound path, no shared identity provider and no route for a vendor's tool to call home.
+Many regulated environments cannot connect directly to external networks. Defence contractors, critical national
+infrastructure, pharmaceutical manufacturing and segmented financial networks routinely operate without outbound
+internet paths or shared external identity providers.
 
-Discovery is still possible. It just has to be designed as a transfer problem rather than a
-connectivity problem.
+Thorough technical discovery is still straightforward in these environments when designed from the start as an
+offline, signed transfer workflow rather than assuming live connectivity.
 
-## The shape of an air-gapped collection
+## Five steps for a clean air-gapped read
 
-**1. Collect inside.** The collector runs inside the boundary, against the same read-only
-credentials, and writes an evidence package. Nothing leaves during collection.
+**1. Collect strictly inside the boundary.** Run installed, read-only discovery modules locally inside the
+isolated network using approved local credentials. Nothing attempts to call out during collection.
 
-**2. Package and sign.** The evidence package is signed at the point of collection so that the
-receiving side can prove it was not altered in transit. The signature must cover the payload and
-the metadata separately, because the metadata is what the receiving side uses to decide whether to
-trust the payload.
+**2. Package and cryptographically sign.** Generate a timestamped evidence archive at the point of collection and
+sign both the data payload and its manifest metadata so the receiving team can verify integrity before import.
 
-**3. Transfer by an approved route.** Removable media, a data diode, a one-way file drop, or a
-human carrying a laptop through a door. The route is a customer decision and is usually governed
-by a policy that predates the project.
+**3. Move across the customer's approved channel.** Use whichever transfer route the organisation already governs:
+approved removable media, a one-way data diode, a managed file drop or a verified inspection workstation.
 
-**4. Ingest outside.** The receiving installation validates the signature, records the chain of
-custody, and loads the evidence into the estate record. The timestamp of collection is preserved,
-not the timestamp of ingest.
+**4. Verify and load on the analysis side.** Validate the package signature, record chain of custody and load the
+evidence into your analysis workspace while preserving the original collection timestamp rather than the ingest
+time.
 
-**5. Return nothing.** In the strictest environments, the direction is one way. The analysis
-happens on the outside and the findings travel back as a document, not as a system change.
+**5. Keep traffic one-way where policy requires.** In high-assurance environments, analysis happens outside and
+only reviewed written findings or recommendations travel back across the boundary.
 
-## What has to be true for this to work
+## Requirements worth checking in week one
 
-**The package format must be documented.** An opaque blob that only the vendor's tool can read is
-not acceptable in an environment where the receiving side has to inspect what crosses the
-boundary. Publish the schema.
+**Open, inspectable schemas.** Security teams guarding an air gap will rarely approve an opaque proprietary file.
+Use readable CSV and JSON formats with published schemas so gatekeepers can inspect exactly what crosses the
+boundary.
 
-**Runs must be reproducible.** If the collection is a one-shot event, a failed transfer means
-re-running inside the boundary, which may take weeks to schedule. Design for re-export from stored
-evidence rather than re-collection.
+**Offline licensing and updates.** An air gap fails immediately if a tool requires live cloud authentication,
+online licence checks or automatic internet updates. Verify that licensing, operator login and release packages
+all have documented offline paths.
 
-**Time must be handled explicitly.** Air-gapped evidence is always stale. The record must show
-collection time, transfer time and ingest time, and any analysis must state which one it used.
+**Explicit custody and staleness tracking.** Air-gapped snapshots age quickly. Keep collection time, transfer time
+and review time visible side by side alongside who signed and carried each package.
 
-**Custody must be recorded.** Who collected, who signed, who carried, who ingested. This is the
-part that auditors ask about and the part most tools omit.
+## Ask the transfer question early
 
-## The mistakes to avoid
-
-**Treating the air gap as an export feature.** It is an architecture. If the product assumes a
-live connection for licensing, updates, identity or telemetry, the air gap breaks it in four
-places at once. Every one of those dependencies needs an offline path, documented and tested.
-
-**Underestimating the schedule.** A transfer that requires a change to a media-handling policy can
-take longer than the collection itself. Ask about the route in week one, not week six.
-
-**Assuming one gap.** Large organisations often have several boundaries with different rules. The
-corporate network, the operational technology network and the research network may each require a
-different route and a different approval. Map them separately.
-
-## A question worth asking early
-
-**What is the approved route for data leaving this environment, and who approves it?**
-
-If the answer takes more than a week to obtain, the programme has a dependency that is not in the
-plan. Put it in the plan, with an owner, before the first collector runs.
+Before scheduling technical discovery, ask one question in the kick-off meeting: **what is the approved route for
+moving an inspectable inventory file out of this network, and who signs it off?** Media-handling approvals often
+take longer than the discovery scan itself, so putting that milestone on the plan in week one keeps the deal
+timetable intact.

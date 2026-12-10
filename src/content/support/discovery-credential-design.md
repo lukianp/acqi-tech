@@ -1,68 +1,60 @@
 ---
-title: "Designing a discovery credential that survives a security review"
-description: "Read-only is a start, not a design. How to scope, name, time-box and evidence a credential before someone asks."
-updated: "2026-11-10"
+title: "Designing a discovery credential that passes security review"
+description: "Read-only access is only the starting point. How to scope, name, time-box and audit discovery credentials cleanly."
+updated: "2026-12-10"
 order: 2
 topic: "Security"
 ---
 
-The fastest way to lose three weeks in an integration programme is to request a discovery
-credential informally. Someone grants global reader, the security team finds out, and the
-programme stops while a review happens that could have been avoided by a page of design work.
+One of the quickest ways to lose three weeks during due diligence is to ask casually for broad directory access.
+Someone grants Global Reader, the information security team raises an objection, and discovery stalls while a
+review catches up with a design conversation that should have happened up front.
 
-Read-only is necessary and not sufficient. A read-only credential with tenant-wide scope can still
-read every mailbox, every file and every identity in the organisation. The review will ask why it
-needed that.
+Read-only permission is essential, yet on its own it is rarely enough to satisfy a thorough reviewer. A tenant-wide
+read-only account can still inspect sensitive mailboxes, private files and executive directories unless the scope
+is deliberately narrowed.
 
-## Four properties to design for
+## Four principles for clean credential design
 
-**Minimum scope.** Scope to the workloads you will actually collect in this phase, and write down
-why each scope is on the list. If a scope has no collector behind it, remove it. Reviewers are
-reasonable people who object to unexplained breadth.
+**Minimum practical scope.** Request access only for the workloads actually included in the current phase, and
+write down why each permission is needed. Security reviewers are far quicker to approve a concise, well-explained
+list than an unexplained broad role.
 
-**Named purpose.** One credential per purpose, not one credential for the programme. A credential
-called `acqi-discovery-m365-phase1` with a documented purpose is auditable. A credential called
-`migration-admin` is a finding.
+**Clear naming by purpose.** Create one dedicated workload identity per purpose rather than a single catch-all
+account. A credential named `acqi-discovery-m365-phase1` with a documented owner is straightforward to audit; an
+unnamed shared account raises immediate flags.
 
-**Time box.** An expiry date, written into the request. Ninety days is usually enough for a
-discovery phase. A credential without an expiry is a permanent grant that nobody revisits.
+**Explicit expiry date.** Build a time box directly into the request. Ninety days usually covers diligence and
+early planning comfortably, ensuring the access does not linger forgotten after close.
 
-**Evidence.** The run log must record which credential read what, when. Without this, the answer to
-"what did the tool see" is a guess, and the review escalates.
+**Per-run audit trail.** Every discovery run should log which credential queried which endpoint and when. When a
+security officer asks what was read during the diligence window, you should be able to answer with facts in
+minutes.
 
-## The conversation to have first
+## The one-page note to send first
 
-Before you request anything, send the security team a short note containing four things:
+Before submitting an access ticket, share a brief summary with the security team covering four points:
 
-1. What will be read, in workload terms.
-2. What will not be read, explicitly. Mailbox content is the usual one to rule out early.
-3. Where the output will be stored, in their environment, with which encryption keys.
-4. When the credential will be revoked, and who revokes it.
+1. Which systems and metadata will be read in this phase.
+2. What is explicitly excluded (for instance, mailbox bodies and private document contents).
+3. Where discovery outputs are stored inside your own environment and how they are protected.
+4. When the credential expires and who is responsible for confirming revocation.
 
-This note takes twenty minutes to write and prevents the most common delay in the whole
-programme. It also creates the artefact you will need again at the next customer.
+Spending twenty minutes on that note prevents the most common bottleneck in technical due diligence.
 
-## Common mistakes
+## Common pitfalls to avoid
 
-**Requesting application permissions when delegated would do.** Application permissions act
-without a signed-in user. If the collector can run as a named operator, delegated permissions are
-easier to justify and easier to revoke.
+**Asking for write permissions "just in case".** Discovery only needs read access. Carrying write permissions
+through an assessment phase forces reviewers to evaluate worst-case change risk before any change is even planned.
 
-**Granting write scope "for later".** Phase two can request phase two permissions. Carrying write
-scope through a discovery phase means every reviewer has to consider the worst case rather than
-the actual one.
+**Tying discovery to a personal account.** People rotate off deals and change roles. Use a dedicated service
+principal or workload identity with a named custodian and an expiry date.
 
-**Using a personal account.** A discovery credential tied to an individual leaves with that
-individual. Use a workload identity with a documented owner and an expiry.
+**Skipping revocation verification.** Put credential clean-up on the closeout checklist and confirm it actually
+happened. Clean revocation builds immediate trust for the next transaction.
 
-**No revocation test.** Do not assume the credential will be revoked at the end. Put a date in the
-plan, and check it happened. A programme that cannot demonstrate revocation has not finished.
+## What good looks like at closeout
 
-## What good looks like at the end
-
-At close of a discovery phase you should be able to produce, on request and in under five minutes:
-the list of credentials used, their scopes, their creation and expiry dates, the runs each one
-performed, and confirmation that each was revoked at the agreed time.
-
-If that takes a day to assemble, the design was wrong. Build the register before the first run, not
-after the first question.
+At the end of discovery, your team should be able to produce one tidy register in under five minutes showing every
+credential used, its approved permissions, creation and expiry dates, the runs it performed, and proof that it was
+revoked on schedule.

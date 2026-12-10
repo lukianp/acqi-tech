@@ -1,19 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
+import { SITE, DESKS } from '../site';
+
+const windows = [
+  { city: 'London', country: 'United Kingdom', zone: 'GMT / BST' },
+  { city: 'New York', country: 'United States', zone: 'EST / EDT' },
+  { city: 'Sydney', country: 'Australia', zone: 'AEST / AEDT' },
+];
 ---
 
 <Base
   title="Contact"
-  description="Contact ACQI Technologies about a deployment, a scoping conversation, security or support."
+  description="Speak directly with Lukian and the ACQI team about a scoping call, product preview, security review or deployment."
 >
   <section class="article-head">
     <div class="wrap">
       <p class="micro micro--red mb-1 reveal">Contact</p>
-      <h1 class="reveal reveal-2">Tell us about the estate, not the budget.</h1>
+      <h1 class="reveal reveal-2">Talk straight to Lukian and the team.</h1>
       <p class="lede reveal reveal-3">
-        A useful first message names the target, the systems that matter and the date the answer
-        is needed. Everything else can follow.
+        Whether you are preparing for a live acquisition, reviewing security documentation or requesting access to our
+        interactive preview, a brief note about your organisation and timeline is the best place to start.
       </p>
     </div>
   </section>
@@ -21,48 +27,81 @@ import { SITE } from '../site';
   <section class="section">
     <div class="wrap">
       <div class="cols cols--sidebar">
-        <div>
-          <p class="micro mb-1">Direct</p>
-          <p class="mb-2"><a href={`mailto:${SITE.generalEmail}`}>{SITE.generalEmail}</a></p>
-          <p class="micro mb-1">Security</p>
-          <p class="mb-2"><a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a></p>
-          <p class="micro mb-1">Support</p>
-          <p class="mb-2"><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
-          <p class="micro mb-1">Preview access</p>
-          <p class="small mb-0">
-            Issued through the fund's application channel, or on request from a named contact.
-            The password is never published on this site.
+        <div data-reveal>
+          <p class="micro micro--red mb-1">Direct desks · Zero menus</p>
+          <p class="small mb-2">
+            Every desk routes cleanly into our central operations inbox so a real person reads your message and replies
+            promptly.
           </p>
+
+          <div class="flow">
+            {DESKS.map((desk) => (
+              <div class="panel" style="padding: 1.05rem 1.15rem;">
+                <p class="micro mb-1">{desk.name}</p>
+                <p class="mb-1">
+                  <a href={`mailto:${desk.email}`}><strong>{desk.email}</strong></a>
+                </p>
+                <p class="small mb-0">{desk.summary}</p>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-3">
+            <p class="micro mb-1">Call windows</p>
+            <p class="small mb-1">We schedule live scoping and walkthrough calls across three main time zones:</p>
+            <dl class="defs">
+              {windows.map((w) => (
+                <div style="padding: 0.55rem 0; grid-template-columns: 1fr auto;">
+                  <dt style="text-transform:none; letter-spacing:0; color: var(--ink); font-family: var(--sans); font-size: 0.88rem;">
+                    {w.city}, {w.country}
+                  </dt>
+                  <dd class="mono small">{w.zone}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
-        <div>
+        <div class="panel" data-reveal>
+          <p class="micro micro--red mb-1">Send a message</p>
+          <h2 class="mb-2">Tell us a little about your work</h2>
+
           <form class="form" id="contact-form" novalidate>
             <div class="field">
               <label for="name">Your name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" />
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Alex Morley" />
             </div>
             <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="Enter your work email address" />
             </div>
             <div class="field">
               <label for="organisation">Organisation</label>
-              <input id="organisation" name="organisation" type="text" autocomplete="organization" maxlength="160" />
+              <input id="organisation" name="organisation" type="text" autocomplete="organization" maxlength="160" placeholder="Your firm or company" />
             </div>
             <div class="field">
-              <label for="topic">Topic</label>
+              <label for="topic">What can we help with?</label>
               <select id="topic" name="topic">
-                <option value="deployment">Deployment or scoping</option>
-                <option value="preview">Preview access</option>
+                <option value="deployment">Scoping call or deployment</option>
+                <option value="preview">Private product preview access</option>
                 <option value="security">Security or procurement review</option>
                 <option value="support">Support for an existing installation</option>
-                <option value="other">Something else</option>
+                <option value="other">General enquiry</option>
               </select>
             </div>
             <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" required maxlength="6000" aria-describedby="message-hint"></textarea>
-              <p class="hint" id="message-hint">Please do not send confidential target data through this form.</p>
+              <label for="message">How can we help?</label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                maxlength="6000"
+                aria-describedby="message-hint"
+                placeholder="Share a brief outline of the systems involved, the transaction stage and when you need clarity."
+              ></textarea>
+              <p class="hint" id="message-hint">
+                Please avoid sending confidential estate records, credentials or sensitive deal files through this form. We will arrange a secure channel if needed.
+              </p>
             </div>
 
             <div class="hp" aria-hidden="true">
@@ -74,8 +113,8 @@ import { SITE } from '../site';
             <p class="form__status" id="contact-status" role="status" aria-live="polite"></p>
             <noscript>
               <p class="note mt-2">
-                This form needs JavaScript. You can email
-                <a href={`mailto:${SITE.generalEmail}`}>{SITE.generalEmail}</a> instead.
+                JavaScript is turned off in your browser. Please email
+                <a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a> directly and we will reply promptly.
               </p>
             </noscript>
           </form>
@@ -84,24 +123,33 @@ import { SITE } from '../site';
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section section--tint section--tight">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">I</span>
-        <h2 class="section__title">What happens to your message</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">01</span>
+        <h2 class="section__title">What happens after you send a message</h2>
       </div>
-      <div class="cols cols--3">
+      <div class="cols cols--3" data-reveal>
         <div class="card">
-          <h3>Delivery</h3>
-          <p>The form posts to an endpoint on this site and is handed to our mail provider. If that path is not configured, the form reports an error and gives you a mail link instead of pretending to send.</p>
+          <h3>Straight to a real person</h3>
+          <p>
+            Your enquiry lands with Lukian and the ACQI Front Desk. We do not drop you into an automated drip sequence
+            or pass you through a script.
+          </p>
         </div>
         <div class="card">
-          <h3>Retention</h3>
-          <p>Enquiries are kept for as long as the conversation is live, then archived for two years for record-keeping. Details are in the <a href="/legal/privacy/">privacy notice</a>.</p>
+          <h3>Honest delivery feedback</h3>
+          <p>
+            If the web form mail relay is unavailable for any reason, the page tells you plainly and gives you a
+            pre-filled email link straight to {SITE.operationsEmail} instead of pretending it sent.
+          </p>
         </div>
         <div class="card">
-          <h3>No CRM</h3>
-          <p>There is no marketing automation behind this form. No sequence, no scoring, no tracking pixel. A person reads it and replies.</p>
+          <h3>Minimal data retention</h3>
+          <p>
+            We keep correspondence while our conversation is active and archive it for up to two years for
+            record-keeping. Full details sit in our <a href="/legal/privacy/">privacy notice</a>.
+          </p>
         </div>
       </div>
     </div>
@@ -113,7 +161,7 @@ import { SITE } from '../site';
     const submit = document.getElementById('contact-submit') as HTMLButtonElement | null;
 
     const mailtoFor = (data: { name: string; email: string; organisation: string; topic: string; message: string }) => {
-      const subject = `Website enquiry: ${data.topic || 'general'}`;
+      const subject = `ACQI enquiry (${data.topic || 'general'})`;
       const body = [
         `Name: ${data.name}`,
         `Email: ${data.email}`,
@@ -121,19 +169,19 @@ import { SITE } from '../site';
         '',
         data.message,
       ].join('\r\n');
-      return `mailto:hello@acqi.tech?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return `mailto:operations@acqi.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
     const showError = (text: string, data: Parameters<typeof mailtoFor>[0]) => {
       if (!status) return;
       status.dataset.state = 'error';
       status.textContent = '';
-      const p = document.createElement('span');
-      p.textContent = text + ' ';
+      const span = document.createElement('span');
+      span.textContent = text + ' ';
       const a = document.createElement('a');
       a.href = mailtoFor(data);
-      a.textContent = 'Send it by email instead';
-      status.append(p, a);
+      a.textContent = 'Open in your email app instead';
+      status.append(span, a);
     };
 
     if (form) {
@@ -153,7 +201,7 @@ import { SITE } from '../site';
 
         if (status) {
           status.dataset.state = 'busy';
-          status.textContent = 'Sending.';
+          status.textContent = 'Sending your message...';
         }
         if (submit) submit.disabled = true;
 
@@ -174,20 +222,20 @@ import { SITE } from '../site';
             form.reset();
             if (status) {
               status.dataset.state = 'success';
-              status.textContent = 'Message received. A person will reply, usually within two working days.';
+              status.textContent = 'Thank you. Your message has been received and Lukian or a member of the team will reply shortly.';
             }
             return;
           }
 
           const reason =
             payload.error === 'mail_unconfigured'
-              ? 'The mail path is not configured yet, so nothing was sent.'
+              ? 'Direct form delivery is not yet enabled on this endpoint, so nothing was sent.'
               : payload.error === 'invalid'
-                ? 'Some fields were rejected. Check the name, email and message.'
-                : 'The message could not be delivered.';
+                ? 'Please check that your name, email address and message are filled in.'
+                : 'Your message could not be delivered right now.';
           showError(reason, data);
         } catch {
-          showError('The message could not be delivered. The connection failed.', data);
+          showError('We could not reach the contact endpoint.', data);
         } finally {
           if (submit) submit.disabled = false;
         }

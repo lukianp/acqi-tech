@@ -1,89 +1,190 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
+import ModuleExplorer from '../components/ModuleExplorer.astro';
+import LifecycleExplorer from '../components/LifecycleExplorer.astro';
+import { SITE } from '../site';
 
 const surfaces = [
-  { label: 'Overview', note: 'Deal state, open work, exceptions that need a named owner.' },
-  { label: 'Deal', note: 'Target record, deal team, stage gates, diligence requests.' },
-  { label: 'Discovery Hub', note: 'Connector catalogue, run orchestration, topology and collector health.' },
-  { label: 'Discovered Hub', note: 'Results browser for every discovered entity type.' },
-  { label: 'Consolidated Enterprise Views', note: 'People, applications, workspaces, sites, licensing and information systems in one shape.' },
-  { label: 'Organisation Map', note: 'Reporting lines, spans, duplication between the two organisations.' },
-  { label: 'M&A Governance', note: 'Workstreams, decisions, risk register and the issue log.' },
-  { label: 'Analytics', note: 'Estate measures with the query behind each figure.' },
-  { label: 'Security', note: 'Identity posture, exposure findings, control gaps worth pricing.' },
-  { label: 'Compliance', note: 'Obligations mapped to the estate, evidence attached.' },
-  { label: 'Migration', note: 'Waves, mappings, rehearsal, cut-over and go/no-go.' },
-  { label: 'Cloud Fit', note: 'Workload placement and landing zone readiness.' },
-  { label: 'Licensing Hub', note: 'Entitlement against consumption, renewal exposure, duplication.' },
-  { label: 'Operations', note: 'Day-one command, hypercare and run state after close.' },
-  { label: 'Reports', note: 'Board pack, diligence appendix and the export set.' },
-  { label: 'Aria Assist', note: 'In-product assistant over your own estate record. Scoped, audited, no external model call by default.' },
-  { label: 'Setup, Administration, Settings', note: 'Environment connection, roles and policy.' },
+  { label: 'Overview', note: 'Current deal state, estate coverage summary and exceptions that need a named owner.' },
+  { label: 'Deal Workspace', note: 'Transaction details, diligence tracks, financial assumptions, procurement and stage gates.' },
+  { label: 'Discovery Hub', note: '240-module catalogue, scoped run orchestration, topology views and collector health.' },
+  { label: 'Discovered Hub', note: 'Structured record browser for every raw entity type collected from source systems.' },
+  { label: 'Consolidated Enterprise Views', note: 'Unified records for people, applications, workspaces, sites, licences and systems.' },
+  { label: 'Organisation Map', note: 'Reporting lines, business units and structural overlap between both organisations.' },
+  { label: 'M&A Governance', note: 'Workstreams, sign-off gates, decision logs, risk register and open issue tracking.' },
+  { label: 'Analytics', note: 'Estate measurements paired with the exact query and source count behind each figure.' },
+  { label: 'Security', note: 'Identity posture, privileged access exposure, stale accounts and control gaps to factor into pricing.' },
+  { label: 'Compliance', note: 'Regulatory obligations mapped against discovered systems with supporting evidence attached.' },
+  { label: 'Integration Planning', note: 'Dependency-led waves, identity mappings, readiness checklists and Day-1 go/no-go gates.' },
+  { label: 'Cloud Fit', note: 'Workload placement guidance and Azure landing-zone readiness analysis.' },
+  { label: 'Licensing Hub', note: 'Contract entitlements compared against active assignments, renewal dates and overlap.' },
+  { label: 'Operations', note: 'Day-1 readiness tracking, hypercare queues, TSA calendars and post-close decision journals.' },
+  { label: 'Reports', note: 'Board packs, due diligence appendices and clean data exports for advisers and leadership.' },
+  { label: 'ARIA Assist', note: 'Optional natural-language interface over your authorised workspace data, running locally or in your Azure tenancy.' },
+  { label: 'Setup & Administration', note: 'Environment connections, scoped credentials, operator roles and retention rules.' },
 ];
 
 const requirements = [
   ['Operating system', 'Windows 11 or Windows Server 2022 for the operator workstation and service host.'],
-  ['Runtime', 'Bundled. No separate .NET or PowerShell installation is required on the operator workstation.'],
-  ['Database', 'Microsoft SQL Server 2019 or later, in your tenancy. Azure SQL is supported.'],
-  ['Directory', 'Microsoft Entra ID, or Active Directory with Entra Connect.'],
-  ['Network', 'Outbound HTTPS to the target tenant endpoints you approve. No inbound path to the internet is required.'],
-  ['Air gap', 'Supported. Connector payloads can be carried across the boundary as signed archives.'],
-  ['Footprint', 'Service host 4 vCPU, 8 GB memory, 200 GB storage for a mid-size estate. Sizing is confirmed at scoping.'],
+  ['Bundled runtime', 'Core dependencies are packaged with the installer so workstations stay consistent.'],
+  ['Database', 'Local encrypted store or Microsoft SQL Server 2019+ (including Azure SQL inside your tenancy).'],
+  ['Directory', 'Microsoft Entra ID or on-premises Active Directory for operator authentication.'],
+  ['Network path', 'Outbound HTTPS only to the specific source endpoints you approve. No inbound internet exposure is required.'],
+  ['Air-gapped support', 'Supported. Signed evidence packages can be collected inside an isolated network and transferred by approved media.'],
+  ['Typical footprint', 'Service host with 4 vCPU, 8 GB RAM and 200 GB storage covers most mid-market estates. Exact sizing is confirmed at scoping.'],
 ];
 ---
 
 <Base
   title="Platform"
-  description="What ACQI does: discovery, consolidation, assessment, migration planning and post-close operations, running inside the customer's own environment."
+  description="Explore the ACQI installed platform: 240 read-only discovery modules, consolidated enterprise views, deal diligence, Day-1 planning and optional ARIA assistance."
 >
   <section class="article-head">
     <div class="wrap">
-      <p class="micro micro--red mb-1 reveal">Product</p>
-      <h1 class="reveal reveal-2">One evidence set, carried from first discovery to post-close operations.</h1>
+      <p class="micro micro--red mb-1 reveal">Platform</p>
+      <h1 class="reveal reveal-2">One attributed record, carried from initial discovery to Day-1 handover.</h1>
       <p class="lede reveal reveal-3">
-        Most integration programmes fail at the seam between the diligence pack and the
-        delivery plan. Two teams, two spreadsheets, two versions of the estate. ACQI removes
-        the seam by keeping one record from the first collector run to the last hypercare ticket.
+        ACQI brings technical discovery, due diligence, licensing intelligence and integration planning into a single
+        installed workspace. Start with Discovery or Deal on its own, and bring in the rest of the platform as your
+        programme grows.
       </p>
+      <div class="hero-optical__actions mt-2 reveal reveal-4">
+        <a class="btn btn--solid" href="/preview/">Open product preview</a>
+        <a class="btn" href="/contact/">Discuss your environment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section optical">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="section__num">01</span>
+        <h2 class="section__title">See the workspace in detail</h2>
+        <p class="micro section__note">Four views · Click any screen to expand</p>
+      </div>
+      <div data-reveal>
+        <ProductShowcase idPrefix="platform-showcase" />
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">I</span>
-        <h2 class="section__title">Architecture</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">02</span>
+        <h2 class="section__title">Installed architecture</h2>
+        <p class="micro section__note">Everything stays inside your boundary</p>
       </div>
-      <div class="cols cols--2">
+      <div class="cols cols--2" data-reveal>
         <div class="prose">
           <p>
-            The product has three parts. A desktop application that operators work in. A
-            service tier that schedules and executes collector runs. A database and evidence
-            store that hold what was found, when it was found, and which credential read it.
+            ACQI has three clear layers: a desktop application for deal and IT operators, a local execution service that
+            runs approved read-only modules, and a structured database and evidence store that records what was found,
+            when it was read and which credential read it.
           </p>
           <p>
-            All three sit inside your environment. There is no control plane of ours in the
-            request path, and no analytics endpoint that sees your estate.
+            All three layers live inside your own infrastructure. There is no ACQI cloud control plane sitting between
+            you and the acquired company's environment, and no analytics feed receiving your estate data.
           </p>
           <p class="mb-0">
-            Every collected fact keeps its provenance. If two sources disagree about how many
-            mailboxes a department owns, the product shows both readings, the timestamp of
-            each, and the collector that produced them. It does not average them.
+            Every collected fact keeps its provenance. If payroll, Entra ID and an endpoint tool disagree on how many
+            active people sit in a business unit, ACQI preserves every reading with its timestamp rather than quietly
+            averaging them into a false number.
           </p>
         </div>
         <div class="panel">
-          <p class="micro mb-2">Inside the customer boundary</p>
+          <p class="micro micro--red mb-1">Inside your environment</p>
+          <h3 class="mb-1">Zero customer estate data leaves your perimeter</h3>
           <ul class="stack-list">
-            <li>Operator workstation: signed desktop application</li>
-            <li>Service host: run scheduling, credential brokering, execution</li>
-            <li>Database: estate record, conflicts, decisions</li>
-            <li>Evidence store: raw collector output, immutable per run</li>
-            <li>Log stream: local, exportable to your SIEM</li>
+            <li><strong>Desktop workspace:</strong> Signed Windows application operated by your team.</li>
+            <li><strong>Execution service:</strong> Schedules scoped read-only runs and brokers local credentials.</li>
+            <li><strong>Estate database:</strong> Holds consolidated records, open conflicts, risks and decisions.</li>
+            <li><strong>Immutable evidence store:</strong> Preserves raw output per run for audit and data-room review.</li>
+            <li><strong>Local audit logs:</strong> Exportable directly to your existing SIEM.</li>
           </ul>
           <p class="small mt-2 mb-0">
-            Outside the boundary: nothing but the licence check and, if you enable it, the
-            error-signature feed.
+            Outbound traffic is limited to optional licence validation, which can also be satisfied offline for
+            air-gapped estates.
           </p>
+        </div>
+      </div>
+
+      <figure class="studio-plate mt-3" data-reveal>
+        <img
+          src="/images/editorial/provenance-lens.webp"
+          alt="Optical glass prism and steel caliper on architectural drafting paper illustrating source-attributed provenance."
+          width="1440"
+          height="810"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="studio-plate__caption">
+          <span>Source-attributed evidence model</span>
+          <span>Module · Credential scope · Timestamp</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="section__num">03</span>
+        <h2 class="section__title">240 discovery modules across 13 technology families</h2>
+        <p class="micro section__note">Interactive coverage explorer</p>
+      </div>
+      <p class="lede mb-2" data-reveal>
+        Browse the real module catalogue shipped in ACQI. During scoping, we confirm the exact subset relevant to the
+        source estate and verify read-only permission requirements before anything runs.
+      </p>
+      <div data-reveal>
+        <ModuleExplorer />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="section__num">04</span>
+        <h2 class="section__title">How the five stages fit together</h2>
+      </div>
+      <div data-reveal>
+        <LifecycleExplorer idPrefix="platform-lifecycle" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section optical">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="section__num">05</span>
+        <h2 class="section__title">ARIA: optional natural-language assistance on your terms</h2>
+        <p class="micro section__note">Local model or customer-controlled Azure</p>
+      </div>
+      <div class="cols cols--2" data-reveal>
+        <div>
+          <p class="lede" style="color: var(--optical-text);">
+            Ask practical questions about the estate in front of you without hunting through twenty tables first.
+          </p>
+          <p>
+            ARIA is an optional assistant inside ACQI that works strictly within your current authorised workspace
+            context. You can ask which risks still lack an owner, which enterprise applications have overlapping
+            licences, or which dependencies block a Day-1 wave, with source references included for review.
+          </p>
+          <p class="mb-0">
+            ARIA helps explain findings and draft proposals, never take autonomous action against a live tenant.
+            Important conclusions always stay with your team.
+          </p>
+        </div>
+        <div class="panel panel--optical">
+          <p class="micro micro--cyan mb-1">Your choice of inference</p>
+          <ul class="stack-list">
+            <li><strong>Local hardware inference:</strong> Run a local model directly on suitable customer hardware so prompts and context never leave the machine.</li>
+            <li><strong>Customer-controlled Azure:</strong> Connect ARIA to your own Azure deployment under your existing region, network and retention terms.</li>
+            <li><strong>Completely optional:</strong> Turn ARIA off entirely if your deal policy excludes AI processing. Every core ACQI workflow works without it.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -91,93 +192,47 @@ const requirements = [
 
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">II</span>
-        <h2 class="section__title">The five stages</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">06</span>
+        <h2 class="section__title">Workspace navigation</h2>
+        <p class="micro section__note">Buyer, Seller and Deal perspectives</p>
       </div>
 
-      <div class="prose">
-        <h3>Discover</h3>
-        <p>
-          Collectors cover Microsoft 365, Entra ID, Azure, Active Directory, AWS, Google
-          Cloud, and on-premises hypervisor, network and endpoint inventories. Each run is
-          scoped to an explicit set of endpoints and a named credential, and each run produces
-          an evidence file. Read-only permissions are the default and the product will refuse a
-          credential that carries write scope in a discovery-only run.
-        </p>
-
-        <h3>Consolidate</h3>
-        <p>
-          Entities are matched across sources into canonical records: person, application,
-          workspace, site, device, licence, information system. Matching is rule-driven and
-          inspectable, and every merge can be reversed. Where the rules cannot decide, the
-          record is flagged for a human rather than guessed at.
-        </p>
-
-        <h3>Assess</h3>
-        <p>
-          The consolidated estate feeds security, compliance, organisational and commercial
-          analysis. Because the analysis reads the same record as the migration plan, a finding
-          raised in diligence is still visible when the wave that remediates it is scheduled.
-        </p>
-
-        <h3>Plan and migrate</h3>
-        <p>
-          Waves group workloads by dependency, not by convenience. Mappings translate identities,
-          domains, sites and permissions from source to target. A rehearsal runs the plan against
-          recorded state and reports what would have broken. Cut-over executes only what an
-          operator has approved, and every action is logged against the person who approved it.
-        </p>
-
-        <h3>Operate and close</h3>
-        <p>
-          Day-one command shows service health, ticket volume and outstanding exceptions.
-          Hypercare holds the queue until the estate is stable. Synergy tracking compares the
-          modelled saving with the observed one and records the difference, including when the
-          difference is bad news.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">III</span>
-        <h2 class="section__title">The surfaces an operator works in</h2>
-        <p class="micro section__note">Names as they appear in the product</p>
-      </div>
-
-      <table class="table">
-        <caption>Navigation labels in the buyer view</caption>
-        <thead>
-          <tr><th scope="col">Surface</th><th scope="col">What it holds</th></tr>
-        </thead>
-        <tbody>
-          {surfaces.map((s) => (
+      <div class="table-wrap" data-reveal>
+        <table class="table">
+          <caption>Core surfaces in the ACQI workspace</caption>
+          <thead>
             <tr>
-              <th scope="row">{s.label}</th>
-              <td>{s.note}</td>
+              <th scope="col">Surface</th>
+              <th scope="col">What your team uses it for</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {surfaces.map((s) => (
+              <tr>
+                <th scope="row">{s.label}</th>
+                <td>{s.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      <p class="small mt-2 mb-0">
-        A sell-side perspective replaces the buyer tree with exit readiness, remediation, fact
-        book, data room and buyer Q&amp;A surfaces. A deal-side perspective keeps the view to
-        the deal record, settings and the assistant.
+      <p class="small mt-2 mb-0" data-reveal>
+        Switching to the Seller perspective focuses the navigation on exit readiness, remediation tracking, fact books,
+        data-room preparation and buyer Q&amp;A. Switching to Deal narrows the view to transaction diligence, economics,
+        procurement and governance.
       </p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">IV</span>
-        <h2 class="section__title">What a deployment needs</h2>
+      <div class="section__head" data-reveal>
+        <span class="section__num">07</span>
+        <h2 class="section__title">Environment requirements</h2>
       </div>
-      <div class="cols cols--2">
+      <div class="cols cols--2" data-reveal>
         <dl class="defs">
           {requirements.map(([term, value]) => (
             <div>
@@ -189,19 +244,17 @@ const requirements = [
         <div>
           <div class="note">
             <p>
-              <strong>A deployment is a project, not a download.</strong> A first install
-              typically takes two to four weeks of elapsed time: environment review, credential
-              design, a pilot collector run against a non-production slice, then the production
-              scope. We run it with your team rather than shipping a link.
+              <strong>Deployed with our engineers, not dropped over email.</strong> A typical first installation takes
+              two to four weeks elapsed: environment check, read-only credential design, a pilot read against a small
+              scope, and handover to your operators.
             </p>
           </div>
           <p class="mt-2">
-            If your environment cannot meet these requirements, say so at scoping. There are
-            estates we cannot serve today, and finding that out on day one is cheaper than
-            finding it out in week six.
+            ACQI sits earlier in the chain than specialist mailbox-migration tools, identity-governance platforms and
+            CMDBs. It builds the connected evidence picture those tools depend on rather than trying to replace them.
           </p>
           <p class="mb-0">
-            <a class="linkarrow" href="/services/">Deployment services</a>
+            <a class="linkarrow" href="/services/">Read how deployments work</a>
           </p>
         </div>
       </div>
@@ -210,56 +263,26 @@ const requirements = [
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">V</span>
-        <h2 class="section__title">Current state</h2>
-      </div>
-      <div class="cols cols--2">
-        <div class="prose">
-          <p>
-            The product is in active development with design partners. Some collectors and some
-            migration workloads are complete; others are scoped but not built. The
-            <a href="/status/">status page</a> lists what exists and what does not, and it does
-            not show a green light for anything we do not measure.
-          </p>
-          <p class="mb-0">
-            We would rather lose a deal to an honest gap list than win one on a promise we
-            cannot keep in the customer's environment.
-          </p>
-        </div>
-        <div>
-          <p class="micro mb-1">Not yet available</p>
-          <ul class="stack-list">
-            <li>Hosted or managed instance. There is no cloud offering.</li>
-            <li>Self-serve trial. Evaluation is a scoped pilot with our engineers.</li>
-            <li>Third-party marketplace billing.</li>
-            <li>ISO 27001 or SOC 2 attestation. Both are planned.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="panel">
+      <div class="panel panel--optical" data-reveal>
         <div class="cols cols--2">
           <div>
-            <p class="micro micro--red mb-1">Evaluate</p>
-            <h2 class="mb-1">See the shell before you see the price.</h2>
+            <p class="micro micro--cyan mb-1">Private product preview</p>
+            <h2 class="mb-1">Click through a full sample acquisition in your browser.</h2>
             <p class="mb-0">
-              The preview is the real navigation and the real interaction model with a fictional
-              deal loaded. It is gated because we do not publish unreleased screens.
+              Our private preview loads Project Halcyon (Meridian Industrial Holdings acquiring Northstar Aerospace Ltd)
+              in a safe, read-only workspace so you can explore the navigation and data depth first hand.
             </p>
           </div>
           <div>
             <p>
-              Access is issued through the fund's application channel, or on request from a
-              named contact at a prospective customer. The password is not published here.
+              Access passwords are issued directly to prospective customers, operating partners and investors. Email
+              <a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a> to request one, or sign straight in if
+              you already have yours.
             </p>
-            <p class="mb-0">
-              <a class="btn" href="/preview/">Open the preview gate</a>
-            </p>
+            <div class="hero-optical__actions">
+              <a class="btn btn--optical-primary" href="/preview/">Open product preview</a>
+              <a class="btn btn--optical-ghost" href="/status/">View current status</a>
+            </div>
           </div>
         </div>
       </div>

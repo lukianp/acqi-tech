@@ -1,7 +1,7 @@
 /**
- * Single source for site identity and navigation.
- * Copy rules enforced by scripts/content-checks.mjs: no em dashes, no hype
- * adjectives, no invented proof.
+ * Single source of truth for acqi.tech identity, navigation, and desk contacts.
+ * Enforced by scripts/content-checks.mjs: British English, zero em dashes,
+ * zero hype adjectives, honest legal and certification status.
  */
 
 export const SITE = {
@@ -11,46 +11,69 @@ export const SITE = {
   origin: 'https://acqi.tech',
   tagline: 'Acquisition intelligence, installed in your environment.',
   description:
-    'ACQI is enterprise software that reads, consolidates and plans an acquisition target IT estate. Installed on your own infrastructure. Not a hosted service.',
+    'ACQI is installed enterprise software that discovers, consolidates and analyses an acquired company IT estate inside your own infrastructure, giving deal and IT teams clear evidence before Day 1.',
+  operationsEmail: 'operations@acqi.ai',
+  generalEmail: 'hello@acqi.tech',
   securityEmail: 'security@acqi.tech',
   privacyEmail: 'privacy@acqi.tech',
-  generalEmail: 'hello@acqi.tech',
   supportEmail: 'support@acqi.tech',
   post: 'Registered office to be confirmed on incorporation.',
 } as const;
 
+export const DESKS = [
+  {
+    name: 'ACQI Front Desk',
+    email: 'operations@acqi.ai',
+    alias: 'hello@acqi.tech',
+    summary: 'Scoping calls, product walkthroughs, licensing quotes and preview invitations. Straight to Lukian and the team.',
+  },
+  {
+    name: 'Customer Support Desk',
+    email: 'support@acqi.tech',
+    alias: 'operations@acqi.ai',
+    summary: 'Deployment guidance and engineering help for teams running an installed evaluation or pilot.',
+  },
+  {
+    name: 'Security & Privacy Desk',
+    email: 'security@acqi.tech',
+    alias: 'privacy@acqi.tech',
+    summary: 'Security questionnaires, vulnerability disclosures, data-handling reviews and privacy requests.',
+  },
+] as const;
+
 export const PRIMARY_NAV = [
   { href: '/platform/', label: 'Platform' },
   { href: '/services/', label: 'Services' },
-  { href: '/support/', label: 'Support' },
+  { href: '/security/', label: 'Security' },
+  { href: '/support/', label: 'Field notes' },
   { href: '/company/', label: 'Company' },
   { href: '/contact/', label: 'Contact' },
 ] as const;
 
 export const FOOTER_COLUMNS = [
   {
-    title: 'Product',
+    title: 'Platform',
     links: [
-      { href: '/platform/', label: 'Platform' },
-      { href: '/security/', label: 'Security' },
-      { href: '/status/', label: 'Status' },
-      { href: '/billing/', label: 'Billing' },
+      { href: '/platform/', label: 'Overview & modules' },
+      { href: '/security/', label: 'Security & trust' },
+      { href: '/status/', label: 'Current status' },
+      { href: '/billing/', label: 'Licensing & billing' },
     ],
   },
   {
-    title: 'Company',
+    title: 'Working with us',
     links: [
-      { href: '/company/', label: 'About' },
-      { href: '/services/', label: 'Services' },
-      { href: '/contact/', label: 'Contact' },
-      { href: '/support/', label: 'Support' },
+      { href: '/services/', label: 'Deployment services' },
+      { href: '/support/', label: 'Field notes' },
+      { href: '/company/', label: 'About ACQI' },
+      { href: '/contact/', label: 'Contact the team' },
     ],
   },
   {
-    title: 'Legal',
+    title: 'Legal & policies',
     links: [
-      { href: '/legal/privacy/', label: 'Privacy' },
-      { href: '/legal/terms/', label: 'Terms' },
+      { href: '/legal/privacy/', label: 'Privacy notice' },
+      { href: '/legal/terms/', label: 'Terms of use' },
       { href: '/legal/acceptable-use/', label: 'Acceptable use' },
       { href: '/.well-known/security.txt', label: 'security.txt' },
     ],

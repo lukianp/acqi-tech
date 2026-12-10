@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../site';
 
 const articles = (await getCollection('support')).sort((a, b) => a.data.order - b.data.order);
 const topics = [...new Set(articles.map((a) => a.data.topic))];
@@ -15,36 +16,67 @@ const fmt = (iso: string) =>
 ---
 
 <Base
-  title="Support and technical notes"
-  description="Technical notes on estate discovery, consolidation, migration and post-close operations, written by the ACQI engineering team."
+  title="Field notes & support"
+  description="Practical guides on IT due diligence, read-only discovery credentials, estate consolidation, licensing reviews, Day-1 planning and post-close operations."
 >
   <section class="article-head">
     <div class="wrap">
-      <p class="micro micro--red mb-1 reveal">Support</p>
-      <h1 class="reveal reveal-2">Notes from the work, not a knowledge base of screenshots.</h1>
+      <p class="micro micro--red mb-1 reveal">Field notes &amp; support</p>
+      <h1 class="reveal reveal-2">Practical notes from real integration programmes.</h1>
       <p class="lede reveal reveal-3">
-        These are the arguments we make to customers when they ask how something should be done.
-        They are written to be useful to anyone running an integration, whether or not they use
-        ACQI.
+        Plain-spoken engineering guides written for M&amp;A leaders, IT directors and security teams running due
+        diligence and integration planning, whether or not you use ACQI.
       </p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <span class="section__num">I</span>
-        <h2 class="section__title">Articles</h2>
-        <p class="micro section__note">{articles.length} published · topics: {topics.length}</p>
+    <div class="wrap" data-filter-root>
+      <div class="section__head" data-reveal>
+        <span class="section__num">01</span>
+        <h2 class="section__title">Browse all guides</h2>
+        <p class="micro section__note" data-filter-count>{articles.length} notes shown</p>
       </div>
 
-      <ul class="toc">
+      <div class="filter-bar" data-reveal>
+        <div class="filter-chips" role="group" aria-label="Filter field notes by topic">
+          <button type="button" class="tab-pill tab-pill--light is-active" data-filter-btn="all" aria-pressed="true">
+            All ({articles.length})
+          </button>
+          {topics.map((topic) => (
+            <button
+              type="button"
+              class="tab-pill tab-pill--light"
+              data-filter-btn={topic.toLowerCase()}
+              aria-pressed="false"
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+        <label class="visually-hidden" for="support-search">Search field notes</label>
+        <input
+          id="support-search"
+          type="search"
+          class="filter-search"
+          placeholder="Search field notes..."
+          data-filter-search
+        />
+      </div>
+
+      <ul class="toc" data-reveal>
         {articles.map((article) => (
-          <li>
+          <li
+            data-filter-item
+            data-filter-cat={article.data.topic.toLowerCase()}
+            data-filter-text={`${article.data.title} ${article.data.description} ${article.data.topic}`}
+          >
             <a href={`/support/${article.id}/`}>
               <span class="toc__label">
                 {article.data.title}
-                <span class="small" style="display:block;margin-top:0.2rem">{article.data.description}</span>
+                <span class="small" style="display:block; margin-top:0.25rem; font-weight:400;">
+                  {article.data.description}
+                </span>
               </span>
               <span class="toc__leader" aria-hidden="true"></span>
               <span class="toc__meta">{article.data.topic} · {fmt(article.data.updated)}</span>
@@ -52,27 +84,30 @@ const fmt = (iso: string) =>
           </li>
         ))}
       </ul>
+
+      <p class="note mt-2" data-filter-empty hidden>
+        No field notes matched that filter. Try clearing the search box or choosing All topics.
+      </p>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section section--tint section--tight">
     <div class="wrap">
-      <div class="cols cols--sidebar">
+      <div class="cols cols--sidebar" data-reveal>
         <div>
-          <p class="micro mb-1">Support model</p>
-          <p class="lede mb-0">No ticket portal. A named engineer.</p>
+          <p class="micro micro--red mb-1">Customer Support Desk</p>
+          <p class="lede mb-0">Direct engineering help, never a tiered ticket maze.</p>
         </div>
         <div>
           <p>
-            Customers on a support plan reach an engineer who has been in the installation. There
-            is no tier-one script and no chatbot. During business hours, in the UK, usually within
-            a few hours.
+            Teams running an installed ACQI evaluation or licence speak directly with an engineer who understands the
+            deployment. There is no script-reading help desk and no phone menu.
           </p>
           <p class="mb-0">
-            For an existing installation, write to
-            <a href="mailto:support@acqi.tech">support@acqi.tech</a> with the version, the run
-            identifier and what changed. For everything else, the
-            <a href="/contact/">contact form</a> reaches the same person.
+            For support on an existing installation, email
+            <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> (or
+            <a href={`mailto:${SITE.operationsEmail}`}>{SITE.operationsEmail}</a>) with your build version, run ID and
+            what changed. You can also reach us anytime through the <a href="/contact/">contact page</a>.
           </p>
         </div>
       </div>

@@ -14,7 +14,8 @@
     "lint:links": "node scripts/link-check.mjs"
   },
   "dependencies": {
-    "astro": "^5.14.1"
+    "astro": "^5.14.1",
+    "gsap": "^3.15.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

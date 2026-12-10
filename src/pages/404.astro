@@ -4,16 +4,15 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Page not found"
-  description="That page is not on this site."
+  description="We could not find that page on acqi.tech."
   noindex={true}
 >
   <section class="article-head">
     <div class="wrap">
       <p class="micro micro--red mb-1">404</p>
-      <h1>Nothing is filed under that address.</h1>
+      <h1>We could not find that page.</h1>
       <p class="lede">
-        The page may have moved, or the link may have been typed by hand. These are the places
-        people usually want.
+        The link may be out of date or typed incorrectly. Here are the main places people look for on acqi.tech.
       </p>
     </div>
   </section>
@@ -22,22 +21,22 @@ import Base from '../layouts/Base.astro';
     <div class="wrap">
       <div class="cols cols--3">
         <div class="card">
-          <h2>Platform</h2>
-          <p>What the software does, how it is installed and what it touches.</p>
-          <p class="mt-2"><a href="/platform/">Read about the platform</a></p>
+          <h3>Platform</h3>
+          <p>Explore our 240 read-only discovery modules, consolidated views and Day-1 planning workspace.</p>
+          <p class="mt-2"><a class="linkarrow" href="/platform/">Explore the platform</a></p>
         </div>
         <div class="card">
-          <h2>Support</h2>
-          <p>Field notes from integration programmes, written for the people running them.</p>
-          <p class="mt-2"><a href="/support/">Browse the articles</a></p>
+          <h3>Field notes</h3>
+          <p>Practical guides on M&amp;A IT due diligence, credential design, licensing and Day-1 readiness.</p>
+          <p class="mt-2"><a class="linkarrow" href="/support/">Read the field notes</a></p>
         </div>
         <div class="card">
-          <h2>Contact</h2>
-          <p>A person reads every message. No sequence, no scoring.</p>
-          <p class="mt-2"><a href="/contact/">Get in touch</a></p>
+          <h3>Contact</h3>
+          <p>Reach Lukian and the ACQI Front Desk directly with no phone menus or automated sequences.</p>
+          <p class="mt-2"><a class="linkarrow" href="/contact/">Get in touch</a></p>
         </div>
       </div>
-      <p class="mt-3"><a href="/">Return to the front page</a></p>
+      <p class="mt-3"><a class="btn btn--solid" href="/">Return to home page</a></p>
     </div>
   </section>
 </Base>
