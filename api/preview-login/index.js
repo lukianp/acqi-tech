@@ -1,13 +1,30 @@
 'use strict';
 
+/**
+ * The preview login page and the gate that issues the preview cookie.
+ *
+ * A password may be issued per recipient, so the match carries a label. That
+ * label is signed into the cookie and reported in the access alert, which is
+ * how a named fund pass is told apart from a guest pass.
+ *
+ * Every outcome raises an alert: a granted login, a refused password and a
+ * rate limit lockout. The alert is awaited with a four second budget and can
+ * never fail the login. Nothing logged here contains a password, a token or a
+ * cookie value.
+ */
+
 const {
-  passwordMatches,
+  matchPassword,
   issueToken,
   cookieHeader,
   clearCookieHeader,
   tooManyAttempts,
-  clientIp
+  clientIp,
+  clientCountry
 } = require('../lib/gate');
+const { sendPreviewAccessAlert } = require('../lib/mail');
+
+const ALERT_TIMEOUT_MS = 4000;
 
 const STYLE = `
 :root{--paper:#fbfaf5;--ink:#14213d;--red:#c1121f;--rule:rgba(20,33,61,.16);--ghost:#6b7590;
@@ -104,6 +121,50 @@ function safeNext(value) {
   return next;
 }
 
+function alertDetails(req, event, identity, nextPath) {
+  return {
+    event: event,
+    label: identity && identity.label ? identity.label : 'unrecognised password',
+    id: identity && identity.id ? identity.id : 'none',
+    ip: clientIp(req),
+    country: clientCountry(req),
+    userAgent: String((req.headers && req.headers['user-agent']) || 'unknown').slice(0, 300),
+    nextPath: nextPath,
+    timestamp: new Date().toISOString()
+  };
+}
+
+/* Best effort. A mail failure must never change what the visitor sees, so the
+   outcome is logged and the login carries on. */
+async function raiseAlert(details) {
+  let outcome;
+  try {
+    outcome = await sendPreviewAccessAlert(details, { timeoutMs: ALERT_TIMEOUT_MS });
+  } catch (error) {
+    outcome = {
+      ok: false,
+      transport: 'none',
+      reason: 'alert_threw',
+      detail: String((error && error.message) || error)
+    };
+  }
+
+  console.log(
+    '[preview-login] alert ' +
+      JSON.stringify({
+        event: details.event,
+        label: details.label,
+        id: details.id,
+        transport: outcome && outcome.transport,
+        delivered: Boolean(outcome && outcome.ok),
+        reason: outcome && outcome.reason,
+        status: outcome && outcome.status
+      })
+  );
+
+  return outcome;
+}
+
 module.exports = async function (context, req) {
   const method = (req.method || 'GET').toUpperCase();
   const query = req.query || {};
@@ -124,7 +185,11 @@ module.exports = async function (context, req) {
   }
 
   const ip = clientIp(req);
+  const body = readBody(req);
+  const next = safeNext(body.next || query.next);
+
   if (tooManyAttempts(ip)) {
+    await raiseAlert(alertDetails(req, 'rate_limited', { label: 'rate limited address', id: 'none' }, next));
     context.res = {
       status: 429,
       headers: {
@@ -141,13 +206,13 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const body = readBody(req);
-  const next = safeNext(body.next || query.next);
+  const match = matchPassword(body.password);
 
-  if (!passwordMatches(body.password)) {
+  if (!match.matched) {
     await new Promise(function (resolve) {
       setTimeout(resolve, 400);
     });
+    await raiseAlert(alertDetails(req, 'login_failed', null, next));
     context.res = {
       status: 401,
       headers: {
@@ -164,14 +229,19 @@ module.exports = async function (context, req) {
     return;
   }
 
+  await raiseAlert(alertDetails(req, 'login_success', match, next));
+
   context.res = {
     status: 302,
     headers: {
       Location: next,
-      'Set-Cookie': cookieHeader(issueToken()),
+      'Set-Cookie': cookieHeader(issueToken(undefined, { id: match.id, label: match.label })),
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex, nofollow'
     },
     body: ''
   };
 };
+
+module.exports.raiseAlert = raiseAlert;
+module.exports.alertDetails = alertDetails;

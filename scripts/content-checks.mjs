@@ -43,6 +43,10 @@ const BANNED_WORDS = [
   ['game-changing', /\bgame[-\s]chang(er|ing)\b/i],
 ];
 
+/* Addresses that are ours. acqi.tech is the public site; acqi.ai is the
+   company domain the operations mailbox sits on. Anything else is refused. */
+const OWN_DOMAINS = ['@acqi.tech', '@acqi.ai'];
+
 const BANNED_PHRASES = [
   ['trusted by', /\btrusted by\b/i],
   ['testimonial', /\btestimonial(s)?\b/i],
@@ -58,6 +62,7 @@ function isIgnoredFile(rel) {
     rel.startsWith('.astro') ||
     rel.startsWith('.git') ||
     rel.startsWith('api/preview/_app.js') ||
+    rel.startsWith('api/preview/static/') ||
     rel.endsWith('scripts/content-checks.mjs')
   );
 }
@@ -75,6 +80,10 @@ async function walk(dir, acc = []) {
     }
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
+      // The gated preview bundle is a vendored build artefact of the ACQI
+      // browser replica, not copy this gate governs. It is never scanned.
+      const rel = relative(ROOT, full).replace(/\\/g, '/');
+      if (rel === 'api/preview/static') continue;
       await walk(full, acc);
     } else if (TEXT_EXTENSIONS.has(extname(entry.name).toLowerCase()) || entry.name === 'security.txt') {
       acc.push(full);
@@ -117,7 +126,7 @@ export async function checkTree(dir, label) {
       }
       const emails = line.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
       for (const email of emails) {
-        if (!email.toLowerCase().endsWith('@acqi.tech')) {
+        if (!OWN_DOMAINS.some((domain) => email.toLowerCase().endsWith(domain))) {
           failures.push(`${where}  address that is not ours: ${email}`);
         }
       }
