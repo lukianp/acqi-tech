@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "banner": "Preview with sample data. Not connected to any environment.",
+    "deal": "Meridian Industrial Holdings acquiring Northstar Aerospace Ltd",
+    "version": "acqi.tech interactive preview",
+    "note": "Every record is fictional and was written for this preview. Nothing here describes a real organisation."
+  },
+  "posture": {
+    "readOnly": true,
+    "execution": "disabled",
+    "tenantData": "none",
+    "source": "synthetic dataset compiled into the bundle"
+  }
+}

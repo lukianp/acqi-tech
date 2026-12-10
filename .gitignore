@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.swa/
+*.log
+.DS_Store
+api/preview/_app.js
+
+# The gated preview bundle is a build artefact copied in by
+# scripts/copy-preview-bundle.mjs. It is deployed from the working tree,
+# not from git, so it is never committed.
+api/preview/static/
